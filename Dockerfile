@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1.7
 
 # ---- build: resolve and install locked dependencies with uv ---------------------------
-FROM python:3.12-slim AS build
+FROM python:3.13-slim AS build
 COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
 
 ENV UV_COMPILE_BYTECODE=1 \
@@ -19,7 +19,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
     uv sync --frozen --no-dev --extra sqlite --no-editable
 
 # ---- runtime: slim image, non-root user, no build tools --------------------------------
-FROM python:3.12-slim AS runtime
+FROM python:3.13-slim AS runtime
 
 LABEL org.opencontainers.image.title="story2game" \
       org.opencontainers.image.description="Turn microdrama scripts into playable choice games" \
