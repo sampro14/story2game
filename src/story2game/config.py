@@ -23,7 +23,16 @@ from pydantic_settings import BaseSettings, PydanticBaseSettingsSource, Settings
 ModelRole = Literal["strong", "fast"]
 Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
-PROJECT_ROOT = Path(__file__).resolve().parents[2]
+
+def _project_root() -> Path:
+    """Repo root in a checkout; S2G_ROOT (or the working dir) when installed as a package."""
+    if root := os.environ.get("S2G_ROOT"):
+        return Path(root)
+    source_root = Path(__file__).resolve().parents[2]
+    return source_root if (source_root / "config").is_dir() else Path.cwd()
+
+
+PROJECT_ROOT = _project_root()
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "default.yaml"
 DEFAULT_MODELS: dict[ModelRole, str] = {"strong": "claude-opus-5-5", "fast": "claude-haiku-5-5"}
 DEFAULT_EFFORT: dict[ModelRole, Effort] = {"strong": "high", "fast": "low"}

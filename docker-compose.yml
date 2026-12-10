@@ -1,0 +1,23 @@
+# docker compose up --build              -> API + runtime on http://localhost:8000
+# S2G_CONFIG=config/offline.yaml docker compose up   -> no API key needed (replay)
+services:
+  api:
+    build: .
+    image: story2game:latest
+    ports:
+      - "${PORT:-8000}:8000"
+    environment:
+      S2G_CONFIG: ${S2G_CONFIG:-config/production.yaml}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      S2G_APP__LOG_LEVEL: ${LOG_LEVEL:-INFO}
+    volumes:
+      - story2game-data:/data
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  story2game-data:
