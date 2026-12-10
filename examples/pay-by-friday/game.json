@@ -1,0 +1,282 @@
+{
+  "schema_version": "1.0",
+  "title": "Pay by Friday",
+  "logline": "Your sister's fiancé is being blackmailed, and the deadline is her wedding day.",
+  "player": {"id": "you", "name": "Ananya", "role": "bride's younger sister"},
+  "characters": [
+    {"id": "kavya", "name": "Kavya", "role": "bride, elder sister", "start_trust": 60},
+    {"id": "vikram", "name": "Vikram", "role": "groom", "start_trust": 40},
+    {"id": "arjun", "name": "Arjun", "role": "groom's younger brother", "start_trust": 40},
+    {"id": "rohan", "name": "Rohan", "role": "the blackmailer, the late father's business partner", "start_trust": 20}
+  ],
+  "episodes": [
+    {"n": 1, "title": "The Ring Ceremony", "cliffhanger": "The wedding is this Friday, the same day as the blackmail deadline."},
+    {"n": 2, "title": "Pay by Friday", "cliffhanger": "Rohan has arrived at the wedding."}
+  ],
+  "scenes": [
+    {
+      "id": "e1s1", "ep": 1, "bg": "kavya_room", "place": "Kavya's room · 9:40 pm",
+      "cast": ["kavya"], "ambience": "amb_party",
+      "beats": [
+        {"s": "narr", "t": "The Malhotra farmhouse is loud with dhol and relatives. Upstairs, your sister Kavya is still in her bangles, staring at the mirror.", "cam": "wide", "music": "festive"},
+        {"s": "kavya", "t": "Ananya. Honest answer. Am I rushing into this?", "emotion": "nervous", "cam": "closeup"},
+        {"s": "kavya", "t": "Six months. Mummy took longer than that to choose curtains.", "emotion": "teasing", "cam": "closeup"}
+      ],
+      "choices": [
+        {"t": "You've never been this happy. Don't overthink it.", "intent": "open",
+         "fx": {"kavya": 10}, "set": ["supported_kavya"],
+         "mem": {"id": "m_support", "who": ["kavya"], "t": "You told Kavya she wasn't rushing: she had never been this happy."},
+         "reply": [{"s": "kavya", "t": "See? This is why you're my favourite sister.", "emotion": "happy"}]},
+        {"t": "Honestly? I don't know him yet. Do you?", "intent": "bold",
+         "fx": {"kavya": -5}, "set": ["doubted_kavya"],
+         "mem": {"id": "m_doubt", "who": ["kavya"], "t": "You told Kavya you didn't know Vikram yet, and asked if she did."},
+         "reply": [{"s": "kavya", "t": "Wow. Okay. Save the speech for after the photos.", "emotion": "hurt"}]},
+        {"t": "You're marrying his jawline. Nobody blames you.", "intent": "guarded",
+         "fx": {"kavya": 5}, "set": ["joked"],
+         "mem": {"id": "m_joke", "who": ["kavya"], "t": "You joked about Vikram's jawline instead of answering."},
+         "reply": [{"s": "kavya", "t": "Shameless. Go, get out, they're calling us down.", "emotion": "teasing"}]}
+      ]
+    },
+    {
+      "id": "e1s2", "ep": 1, "bg": "lawn", "place": "Back lawn · 9:58 pm",
+      "cast": ["vikram"], "ambience": "amb_party",
+      "beats": [
+        {"s": "narr", "t": "Fairy lights, a buffet nobody has touched, and Vikram on the steps, phone-less and charming.", "cam": "wide", "music": "festive"},
+        {"s": "vikram", "t": "Ananya! Rescue mission. My phone's in my jacket, on the chair by the bar. Would you?", "emotion": "warm", "cam": "closeup"},
+        {"s": "narr", "t": "You find the jacket. As you lift the phone, a folded note slips out and lands face up.", "cam": "wide", "sfx": "paper", "music": "tension_low"},
+        {"s": "narr", "t": "\"Pay by Friday, or Kavya learns who your father really was. — R\"", "cam": "dolly_in", "music": "sting_reveal"}
+      ],
+      "choices": [
+        {"t": "Photograph it. Put it back.", "intent": "guarded",
+         "set": ["photographed_note"],
+         "mem": {"id": "m_photo", "who": ["arjun"], "t": "Arjun saw you photograph a note from Vikram's jacket."},
+         "reply": [{"s": "narr", "t": "Your phone's shutter is louder than you thought. On the balcony above, someone turns to look.", "sfx": "camera_shutter"}]},
+        {"t": "Keep the note.", "intent": "bold",
+         "set": ["has_note"],
+         "mem": {"id": "m_took", "who": [], "t": "You pocketed the blackmail note."},
+         "reply": [{"s": "narr", "t": "The paper goes into your clutch. Your heart is louder than the dhol.", "sfx": "heartbeat"}]},
+        {"t": "Put it back. Not your business.", "intent": "open",
+         "set": ["ignored_note"],
+         "mem": {"id": "m_ignored", "who": [], "t": "You put the note back and walked away."},
+         "reply": [{"s": "narr", "t": "You fold it along its creases and slide it back. Not your business. Not yet."}]}
+      ]
+    },
+    {
+      "id": "e1s3", "ep": 1, "bg": "corridor", "place": "Corridor · 10:08 pm",
+      "cast": ["vikram"], "ambience": "amb_party_far",
+      "beats": [
+        {"s": "narr", "t": "The corridor upstairs is quiet. Vikram is waiting under the portraits of Malhotra grandparents.", "cam": "wide", "music": "tension_low"},
+        {"s": "vikram",
+         "v": [{"if": {"f": "has_note"}, "t": "My jacket feels lighter, somehow. Did anything fall out?"}],
+         "t": "Found my phone? Thank you, Ananya.", "emotion": "suspicious", "cam": "closeup"},
+        {"s": "vikram", "t": "You look like you've seen a ghost. Too much jalebi?", "emotion": "teasing", "cam": "closeup"}
+      ],
+      "choices": [
+        {"t": "Who is R, Vikram?", "intent": "bold",
+         "fx": {"vikram": -5}, "set": ["confronted"],
+         "mem": {"id": "m_confront", "who": ["vikram", "arjun"], "t": "You confronted Vikram about R on his engagement night."},
+         "reply": [
+           {"s": "vikram", "t": "Not tonight. Please.", "emotion": "pained", "cam": "closeup"},
+           {"s": "narr", "t": "Behind you, a door clicks. Arjun has heard every word.", "sfx": "door"}
+         ]},
+        {"t": "Just tired. Long day.", "intent": "guarded",
+         "fx": {"vikram": 5}, "set": ["lied_vikram"],
+         "mem": {"id": "m_lie", "who": ["vikram"], "t": "You told Vikram you were just tired, after reading the note."},
+         "reply": [{"s": "vikram", "t": "Get some sleep before the haldi. You'll need it.", "emotion": "warm"}]},
+        {"t": "Say nothing. Hand him the phone.", "intent": "open",
+         "set": ["silent"],
+         "mem": {"id": "m_silent", "who": ["vikram"], "t": "You handed Vikram his phone and said nothing."},
+         "reply": [{"s": "vikram", "t": "...Right. Thanks.", "emotion": "suspicious"}]}
+      ]
+    },
+    {
+      "id": "e1s4", "ep": 1, "bg": "terrace", "place": "Terrace · 10:20 pm",
+      "cast": ["arjun"], "ambience": "amb_night",
+      "beats": [
+        {"s": "narr", "t": "The terrace smells of marigolds and cigarette smoke. Arjun, Vikram's younger brother, leans on the railing.", "cam": "wide", "music": "calm"},
+        {"s": "arjun",
+         "v": [
+           {"if": {"f": "confronted"}, "t": "'Who is R?' Bold opening line for an engagement party.", "r": "m_confront"},
+           {"if": {"f": "photographed_note"}, "t": "Turn off the shutter sound before you go through people's jackets.", "r": "m_photo"}
+         ],
+         "t": "Escaping the aunties too?", "emotion": "teasing", "cam": "closeup"},
+        {"s": "arjun", "t": "My brother has been checking his phone like it owes him money. For weeks.", "emotion": "suspicious", "cam": "closeup"},
+        {"s": "arjun", "t": "So. Are you going to tell me what's going on, or do I have to guess?", "emotion": "determined", "cam": "dolly_in"}
+      ],
+      "choices": [
+        {"t": "Tell him what the note says.", "intent": "open",
+         "fx": {"arjun": 15}, "set": ["told_arjun"],
+         "mem": {"id": "m_told_arjun", "who": ["arjun"], "t": "You told Arjun about the blackmail note on the terrace."},
+         "reply": [
+           {"s": "arjun", "t": "Pay by Friday... He never said a word to me.", "emotion": "shocked", "cam": "closeup"},
+           {"s": "arjun", "t": "Don't tell Kavya. Not yet. Give me two days.", "emotion": "determined"}
+         ]},
+        {"t": "Nothing's going on. Enjoy the party.", "intent": "guarded",
+         "fx": {"arjun": -5}, "set": ["deflected_arjun"],
+         "mem": {"id": "m_deflect", "who": ["arjun"], "t": "You told Arjun nothing was going on."},
+         "reply": [{"s": "arjun", "t": "Sure. And I'm the groom.", "emotion": "suspicious"}]},
+        {"t": "What happened with your father?", "intent": "bold",
+         "fx": {"arjun": 5}, "set": ["asked_father"],
+         "mem": {"id": "m_father_q", "who": ["arjun"], "t": "You asked Arjun what happened with his father."},
+         "reply": [{"s": "arjun", "t": "Papa? He died owing half of Nashik an apology. Why are you asking?", "emotion": "pained", "cam": "closeup"}]}
+      ]
+    },
+    {
+      "id": "e1s5", "ep": 1, "bg": "stage", "place": "Stage · 10:45 pm",
+      "cast": ["kavya", "vikram"], "ambience": "amb_party",
+      "beats": [
+        {"s": "narr", "t": "The dhol stops. Kavya and Vikram step onto the stage, hands linked.", "cam": "wide", "sfx": "crowd_cheer", "music": "festive"},
+        {"s": "kavya",
+         "v": [
+           {"if": {"f": "doubted_kavya"}, "t": "My sister asked me tonight if I even know him. Well. I know enough.", "r": "m_doubt"},
+           {"if": {"f": "supported_kavya"}, "t": "My sister told me tonight I've never been this happy. She's right.", "r": "m_support"}
+         ],
+         "t": "Everyone, thank you for coming. We have news.", "emotion": "happy", "cam": "two_shot"},
+        {"s": "vikram", "t": "We're not waiting for winter. The wedding is this Friday.", "emotion": "happy", "cam": "two_shot", "sfx": "crowd_cheer"},
+        {"s": "narr", "t": "Friday. The same day as the deadline in the note.", "cam": "dolly_in", "music": "sting_reveal"}
+      ]
+    },
+    {
+      "id": "e2s1", "ep": 2, "bg": "courtyard", "place": "Haldi courtyard · Wednesday, 11 am",
+      "cast": ["kavya"], "ambience": "amb_haldi",
+      "beats": [
+        {"s": "narr", "t": "Two days to the wedding. Turmeric on every surface, and on most cousins.", "cam": "wide", "music": "festive"},
+        {"s": "kavya",
+         "v": [
+           {"if": {"f": "joked"}, "t": "If you mention his jawline in your speech, I will disown you.", "r": "m_joke"},
+           {"if": {"f": "doubted_kavya"}, "t": "You were right about one thing on Sunday. I don't know his family at all.", "r": "m_doubt"}
+         ],
+         "t": "Hold still, you have haldi on your eyebrow.", "emotion": "teasing", "cam": "closeup"},
+        {"s": "kavya", "t": "Vikram's been strange since Sunday. He jumps every time his phone buzzes.", "emotion": "nervous", "cam": "closeup"},
+        {"s": "kavya", "t": "You'd tell me if something was wrong. Right?", "emotion": "nervous", "cam": "dolly_in", "music": "tension_low"}
+      ],
+      "choices": [
+        {"t": "Someone is blackmailing Vikram. I saw the note.", "intent": "bold",
+         "fx": {"kavya": 10}, "set": ["told_kavya"],
+         "mem": {"id": "m_told_kavya", "who": ["kavya"], "t": "You told Kavya about the blackmail note two days before the wedding."},
+         "reply": [
+           {"s": "kavya", "t": "...Since Sunday? You've known since Sunday?", "emotion": "shocked", "cam": "closeup"},
+           {"s": "kavya", "t": "Okay. Okay. We fix it. Together.", "emotion": "determined"}
+         ]},
+        {"t": "Wedding nerves. Everything's fine.", "intent": "guarded",
+         "fx": {"kavya": -5}, "set": ["hid_kavya"],
+         "mem": {"id": "m_hid", "who": ["kavya"], "t": "You told Kavya everything was fine while hiding the note."},
+         "reply": [{"s": "kavya", "t": "Okay. If you say so.", "emotion": "sad"}]},
+        {"t": "Ask him about his family. Before Friday.", "intent": "open",
+         "fx": {"kavya": 5}, "set": ["hinted_kavya"],
+         "mem": {"id": "m_hint", "who": ["kavya"], "t": "You told Kavya to ask Vikram about his family before Friday."},
+         "reply": [{"s": "kavya", "t": "That's a very specific suggestion, Ananya.", "emotion": "suspicious"}]}
+      ]
+    },
+    {
+      "id": "e2s2", "ep": 2, "bg": "garage", "place": "Garage · Wednesday, 4 pm",
+      "cast": ["vikram"], "ambience": "amb_garage",
+      "beats": [
+        {"s": "narr", "t": "You find Vikram in the garage, pretending to fix a car that isn't broken.", "cam": "wide", "music": "tension_low"},
+        {"s": "vikram",
+         "v": [
+           {"if": {"f": "confronted"}, "t": "Nobody has ever been that straight with me. 'Who is R.' Just like that.", "r": "m_confront"},
+           {"if": {"f": "lied_vikram"}, "t": "On Sunday you said you were just tired. You'd already read it, hadn't you?", "r": "m_lie"},
+           {"if": {"f": "silent"}, "t": "You didn't say a word on Sunday. That was worse than shouting.", "r": "m_silent"}
+         ],
+         "t": "You've been avoiding me.", "emotion": "hurt", "cam": "dolly_in"},
+        {"s": "phone", "t": "R: 48 hours. Bring the money to the old mill. Come alone.", "cam": "closeup", "sfx": "phone_buzz", "music": "sting_reveal"},
+        {"s": "vikram", "t": "His name is Rohan. He was my father's partner. Papa signed off a land deal he knew was a fraud, and Rohan kept the papers.", "emotion": "pained", "cam": "closeup"},
+        {"s": "vikram", "t": "Tell me what to do, Ananya. I'm out of ideas.", "emotion": "nervous", "cam": "closeup"}
+      ],
+      "choices": [
+        {"t": "Then tell Kavya everything. Today.", "intent": "bold",
+         "fx": {"vikram": 5}, "set": ["vikram_confess"],
+         "mem": {"id": "m_push_confess", "who": ["vikram"], "t": "You pushed Vikram to tell Kavya everything."},
+         "reply": [{"s": "vikram", "t": "...She deserves that. Fine. Tonight.", "emotion": "determined"}]},
+        {"t": "Just pay him. Make it go away.", "intent": "guarded",
+         "fx": {"vikram": 5}, "set": ["plan_pay"],
+         "mem": {"id": "m_pay_advice", "who": ["vikram"], "t": "You told Vikram to pay Rohan and make it go away."},
+         "reply": [{"s": "vikram", "t": "Twenty lakhs. I'll sell the car.", "emotion": "sad"}]},
+        {"t": "Let's catch him. We record the handover.", "intent": "open",
+         "fx": {"vikram": 10}, "set": ["plan_expose", "set_trap"],
+         "mem": {"id": "m_trap", "who": ["vikram"], "t": "You offered to help Vikram trap Rohan at the handover."},
+         "reply": [
+           {"s": "vikram", "t": "You'd do that? For me?", "emotion": "shocked"},
+           {"s": "vikram", "t": "Okay. The mill. Friday morning.", "emotion": "determined"}
+         ]}
+      ]
+    },
+    {
+      "id": "e2s3", "ep": 2, "bg": "arjun_room", "place": "Arjun's room · Thursday, 10 pm",
+      "cast": ["arjun"], "ambience": "amb_night",
+      "beats": [
+        {"s": "narr", "t": "The night before the wedding. Arjun has spread old letters across his bed.", "cam": "wide", "music": "tension_low"},
+        {"s": "arjun",
+         "v": [
+           {"if": {"f": "told_arjun"}, "t": "You told me first, on the terrace. I owe you for that.", "r": "m_told_arjun"},
+           {"if": {"f": "deflected_arjun"}, "t": "'Nothing's going on,' you said. You're a terrible liar, Ananya.", "r": "m_deflect"},
+           {"if": {"f": "asked_father"}, "t": "You asked about Papa on Sunday. You already knew something, didn't you?", "r": "m_father_q"},
+           {"if": {"f": "photographed_note"}, "t": "I saw your flash on Sunday. Now I know what you were photographing.", "r": "m_photo"}
+         ],
+         "t": "Close the door. You need to see this.", "emotion": "determined", "cam": "closeup"},
+        {"s": "arjun", "t": "Papa's land deal. Forged signatures, a whole co-operative wiped out. Rohan has the originals.", "emotion": "pained", "cam": "closeup"},
+        {"s": "arjun", "t": "Tomorrow he gets paid, or Kavya gets a very different wedding gift.", "emotion": "angry", "cam": "dolly_in", "music": "tension_high"}
+      ],
+      "choices": [
+        {"t": "We expose Rohan. Tomorrow, at the mill.", "intent": "bold",
+         "fx": {"arjun": 10}, "set": ["plan_expose", "mill_plan"],
+         "mem": {"id": "m_expose", "who": ["arjun"], "t": "You and Arjun planned to expose Rohan at the mill."},
+         "reply": [{"s": "arjun", "t": "Then we do it properly. Witnesses. A recording. Police on speed dial.", "emotion": "determined"}]},
+        {"t": "Postpone the wedding. Buy time.", "intent": "guarded",
+         "fx": {"kavya": -10}, "set": ["postpone"],
+         "mem": {"id": "m_postpone", "who": ["arjun"], "t": "You asked Arjun to help postpone the wedding."},
+         "reply": [{"s": "arjun", "t": "Kavya will hate us. But she'll marry a free man.", "emotion": "sad"}]},
+        {"t": "Pay him and bury it. For Kavya's sake.", "intent": "open",
+         "fx": {"arjun": -10}, "set": ["paid"],
+         "mem": {"id": "m_paid", "who": ["arjun"], "t": "You told Arjun to pay Rohan and bury the past."},
+         "reply": [{"s": "arjun", "t": "Blackmailers don't stay paid. You know that.", "emotion": "angry"}]}
+      ]
+    },
+    {
+      "id": "e2s4", "ep": 2, "bg": "mandap", "place": "Mandap · Friday, 7 pm",
+      "cast": ["kavya", "vikram", "arjun"], "ambience": "amb_wedding",
+      "beats": [
+        {"s": "narr", "t": "Friday. Marigold arches, a thousand guests, and one empty chair where Rohan's invitation sat.", "cam": "wide", "music": "finale"},
+        {"s": "kavya",
+         "v": [
+           {"if": {"f": "told_kavya"}, "t": "You told me the truth when it was hardest. Whatever happens tonight, I'm glad it was you.", "r": "m_told_kavya"},
+           {"if": {"f": "hid_kavya"}, "t": "'Everything's fine,' you said. I hope you were right.", "r": "m_hid"},
+           {"if": {"f": "hinted_kavya"}, "t": "I asked him about his family, like you said. He went very quiet.", "r": "m_hint"}
+         ],
+         "t": "Stay close to me tonight.", "emotion": "nervous", "cam": "two_shot"},
+        {"s": "vikram",
+         "v": [
+           {"if": {"f": "vikram_confess"}, "t": "I told her everything last night. Because you made me.", "r": "m_push_confess"},
+           {"if": {"f": "set_trap"}, "t": "Whatever happens at the mill, you didn't let me face it alone.", "r": "m_trap"}
+         ],
+         "t": "Here goes everything.", "emotion": "determined", "cam": "closeup"},
+        {"s": "arjun",
+         "v": [{"if": {"f": "mill_plan"}, "t": "The recording's safe. Whatever happens, we have him.", "r": "m_expose"}],
+         "t": "Breathe. You look like the one getting married.", "emotion": "teasing", "cam": "closeup"},
+        {"s": "narr", "t": "The priest begins. Outside, a car pulls up.", "cam": "dolly_in", "sfx": "door", "music": "sting_reveal"}
+      ]
+    }
+  ],
+  "endings": [
+    {"id": "truth", "title": "Truth together",
+     "if": {"all": [
+       {"any": [{"f": "vikram_confess"}, {"f": "told_kavya"}]},
+       {"f": "plan_expose"},
+       {"any": [{"rel": ["arjun", 50]}, {"rel": ["kavya", 65]}]}
+     ]},
+     "text": "Rohan is arrested at the mill with the money in his hands. Vikram tells Kavya everything before the pheras. She marries him anyway, eyes open, and makes you stand closest to the fire.",
+     "music": "finale"},
+    {"id": "silent", "title": "The silent bride",
+     "if": {"any": [
+       {"all": [{"f": "paid"}, {"f": "hid_kavya"}]},
+       {"all": [{"f": "paid"}, {"f": "plan_pay"}]},
+       {"all": [{"f": "hid_kavya"}, {"f": "plan_pay"}]}
+     ]},
+     "text": "The money changes hands. The wedding is perfect. Kavya never learns why Vikram flinches at every phone call, and you never tell her.",
+     "music": "tender"},
+    {"id": "broken", "title": "Broken vows",
+     "text": "Half-truths travel faster than wedding cards. By the pheras the whole family is whispering. Kavya walks out of her own mandap, and nobody knows whose side you were on.",
+     "music": "tension_high"}
+  ]
+}

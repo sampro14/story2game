@@ -25,6 +25,8 @@ Effort = Literal["low", "medium", "high", "xhigh", "max"]
 
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "config" / "default.yaml"
+DEFAULT_MODELS: dict[ModelRole, str] = {"strong": "claude-opus-5-5", "fast": "claude-haiku-5-5"}
+DEFAULT_EFFORT: dict[ModelRole, Effort] = {"strong": "high", "fast": "low"}
 
 
 class AppSettings(BaseModel):
@@ -36,12 +38,8 @@ class AppSettings(BaseModel):
 
 class LLMSettings(BaseModel):
     provider: str = "anthropic"
-    models: dict[ModelRole, str] = Field(
-        default_factory=lambda: {"strong": "claude-opus-5-5", "fast": "claude-haiku-5-5"}
-    )
-    effort: dict[ModelRole, Effort] = Field(
-        default_factory=lambda: {"strong": "high", "fast": "low"}
-    )
+    models: dict[ModelRole, str] = Field(default_factory=lambda: dict(DEFAULT_MODELS))
+    effort: dict[ModelRole, Effort] = Field(default_factory=lambda: dict(DEFAULT_EFFORT))
     max_tokens: int = 32000
     timeout_s: float = 600
     max_output_retries: int = 2
@@ -84,7 +82,7 @@ class CheckpointerSettings(BaseModel):
 
 
 class APISettings(BaseModel):
-    host: str = "0.0.0.0"  # noqa: S104 - container default
+    host: str = "0.0.0.0"
     port: int = 8000
     cors_origins: list[str] = Field(default_factory=lambda: ["*"])
     max_upload_mb: int = 2
