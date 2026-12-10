@@ -1,0 +1,154 @@
+{
+ "style": "painted 2.5D illustration, warm Indian wedding palette, soft rim light, 9:16",
+ "characters": [
+  {
+   "id": "kavya",
+   "look": "28, long hair in loose waves, bindi, gold jhumka earrings, maroon lehenga",
+   "palette": [
+    "#c68a5e",
+    "#1d1412",
+    "#9e1f4f",
+    "#f4a340"
+   ]
+  },
+  {
+   "id": "vikram",
+   "look": "30, short neat hair, clean-shaven, navy sherwani with gold buttons",
+   "palette": [
+    "#b97a52",
+    "#151010",
+    "#1f3a6b",
+    "#d9c26a"
+   ]
+  },
+  {
+   "id": "arjun",
+   "look": "27, short messy hair, stubble, round glasses, olive kurta",
+   "palette": [
+    "#a8714a",
+    "#2b1b16",
+    "#4d5b2f",
+    "#62c98a"
+   ]
+  },
+  {
+   "id": "rohan",
+   "look": "55, grey hair, neat grey beard, charcoal bandhgala",
+   "palette": [
+    "#9c6440",
+    "#8b8580",
+    "#3d3d46",
+    "#c0c4d6"
+   ]
+  }
+ ],
+ "backgrounds": [
+  {
+   "id": "kavya_room",
+   "prompt": "bride's room in a farmhouse at night, mirror, warm lamps, bangles",
+   "palette": [
+    "#3a1a2a",
+    "#7a3a4a",
+    "#3b2418"
+   ]
+  },
+  {
+   "id": "lawn",
+   "prompt": "party lawn at night with fairy lights, bar and untouched buffet",
+   "palette": [
+    "#120c24",
+    "#3a2050",
+    "#1e2a1a"
+   ]
+  },
+  {
+   "id": "corridor",
+   "prompt": "farmhouse corridor at night, sconces, family portraits",
+   "palette": [
+    "#2a1520",
+    "#5a2a35",
+    "#3a1a1a"
+   ]
+  },
+  {
+   "id": "terrace",
+   "prompt": "rooftop terrace at night, marigold strings, city lights",
+   "palette": [
+    "#0e0b22",
+    "#3b1f4a",
+    "#2a1f1f"
+   ]
+  },
+  {
+   "id": "stage",
+   "prompt": "engagement stage at night with flower backdrop and spotlights, fairy lights",
+   "palette": [
+    "#1a0d1f",
+    "#6b2f3f",
+    "#2b1a17"
+   ]
+  },
+  {
+   "id": "courtyard",
+   "prompt": "sunny haldi courtyard covered in turmeric and marigold garlands, day",
+   "palette": [
+    "#f6c453",
+    "#f08a24",
+    "#c4772a"
+   ]
+  },
+  {
+   "id": "garage",
+   "prompt": "dim garage, vintage car, tool bench, single bulb",
+   "palette": [
+    "#141418",
+    "#2c2c34",
+    "#1a1a1a"
+   ]
+  },
+  {
+   "id": "arjun_room",
+   "prompt": "messy bedroom at night, window, old letters across the bed",
+   "palette": [
+    "#101526",
+    "#2c2f4a",
+    "#2a1f1a"
+   ]
+  },
+  {
+   "id": "mandap",
+   "prompt": "wedding mandap at dusk, marigold arches, sacred fire",
+   "palette": [
+    "#3a1530",
+    "#b0463a",
+    "#4a2418"
+   ]
+  }
+ ],
+ "audio": [
+  {
+   "id": "amb_party",
+   "prompt": "wedding crowd, distant dhol, clinking glasses"
+  },
+  {
+   "id": "amb_party_far",
+   "prompt": "muffled party through walls, quiet corridor"
+  },
+  {
+   "id": "amb_night",
+   "prompt": "night city hum, crickets, faint music far away"
+  },
+  {
+   "id": "amb_haldi",
+   "prompt": "daytime courtyard, laughter, women singing"
+  },
+  {
+   "id": "amb_garage",
+   "prompt": "empty garage, buzzing bulb, dripping tap"
+  },
+  {
+   "id": "amb_wedding",
+   "prompt": "large wedding, shehnai, crowd murmur, crackling fire"
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+{
+ "scene": "e1s2",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "Fairy lights, a buffet nobody has touched, and Vikram on the steps, phone-less and charming."
+  },
+  {
+   "s": "vikram",
+   "t": "Ananya! Rescue mission. My phone's in my jacket, on the chair by the bar. Would you?"
+  },
+  {
+   "s": "narr",
+   "t": "You find the jacket. As you lift the phone, a folded note slips out and lands face up."
+  },
+  {
+   "s": "narr",
+   "t": "\"Pay by Friday, or Kavya learns who your father really was. — R\""
+  }
+ ]
+}

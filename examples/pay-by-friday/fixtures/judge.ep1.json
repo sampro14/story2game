@@ -1,0 +1,39 @@
+{
+ "scores": [
+  {
+   "scene": "e1s1",
+   "voice": 5,
+   "recall": 3,
+   "drama": 4,
+   "notes": "ok"
+  },
+  {
+   "scene": "e1s2",
+   "voice": 4,
+   "recall": 3,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e1s3",
+   "voice": 5,
+   "recall": 3,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e1s4",
+   "voice": 5,
+   "recall": 5,
+   "drama": 4,
+   "notes": "Arjun's callback lands; keep it."
+  },
+  {
+   "scene": "e1s5",
+   "voice": 4,
+   "recall": 4,
+   "drama": 5,
+   "notes": "ok"
+  }
+ ]
+}

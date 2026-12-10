@@ -1,0 +1,73 @@
+{
+ "scene": "e2s4",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "Friday. Marigold arches, a thousand guests, and one empty chair where Rohan's invitation sat."
+  },
+  {
+   "s": "kavya",
+   "v": [
+    {
+     "if": {
+      "f": "told_kavya"
+     },
+     "t": "You told me the truth when it was hardest. Whatever happens tonight, I'm glad it was you.",
+     "r": "m_told_kavya"
+    },
+    {
+     "if": {
+      "f": "hid_kavya"
+     },
+     "t": "'Everything's fine,' you said. I hope you were right.",
+     "r": "m_hid"
+    },
+    {
+     "if": {
+      "f": "hinted_kavya"
+     },
+     "t": "I asked him about his family, like you said. He went very quiet.",
+     "r": "m_hint"
+    }
+   ],
+   "t": "Stay close to me tonight."
+  },
+  {
+   "s": "vikram",
+   "v": [
+    {
+     "if": {
+      "f": "vikram_confess"
+     },
+     "t": "I told her everything last night. Because you made me.",
+     "r": "m_push_confess"
+    },
+    {
+     "if": {
+      "f": "set_trap"
+     },
+     "t": "Whatever happens at the mill, you didn't let me face it alone.",
+     "r": "m_trap"
+    }
+   ],
+   "t": "Here goes everything."
+  },
+  {
+   "s": "arjun",
+   "v": [
+    {
+     "if": {
+      "f": "mill_plan"
+     },
+     "t": "The recording's safe. Whatever happens, we have him.",
+     "r": "m_expose"
+    }
+   ],
+   "t": "Breathe. You look like the one getting married."
+  },
+  {
+   "s": "narr",
+   "t": "The priest begins. Outside, a car pulls up."
+  }
+ ]
+}

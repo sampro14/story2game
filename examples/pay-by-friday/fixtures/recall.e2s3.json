@@ -1,0 +1,51 @@
+{
+ "scene": "e2s3",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "The night before the wedding. Arjun has spread old letters across his bed."
+  },
+  {
+   "s": "arjun",
+   "v": [
+    {
+     "if": {
+      "f": "told_arjun"
+     },
+     "t": "You told me first, on the terrace. I owe you for that.",
+     "r": "m_told_arjun"
+    },
+    {
+     "if": {
+      "f": "deflected_arjun"
+     },
+     "t": "'Nothing's going on,' you said. You're a terrible liar, Ananya.",
+     "r": "m_deflect"
+    },
+    {
+     "if": {
+      "f": "asked_father"
+     },
+     "t": "You asked about Papa on Sunday. You already knew something, didn't you?",
+     "r": "m_father_q"
+    },
+    {
+     "if": {
+      "f": "photographed_note"
+     },
+     "t": "I saw your flash on Sunday. Now I know what you were photographing.",
+     "r": "m_photo"
+    }
+   ],
+   "t": "Close the door. You need to see this."
+  },
+  {
+   "s": "arjun",
+   "t": "Papa's land deal. Forged signatures, a whole co-operative wiped out. Rohan has the originals."
+  },
+  {
+   "s": "arjun",
+   "t": "Tomorrow he gets paid, or Kavya gets a very different wedding gift."
+  }
+ ]
+}

@@ -1,0 +1,152 @@
+{
+ "tags": [
+  {
+   "line": "e1s1.b0",
+   "cam": "wide",
+   "music": "festive"
+  },
+  {
+   "line": "e1s1.b1",
+   "emotion": "nervous",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s1.b2",
+   "emotion": "teasing",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s1.c0.r0",
+   "emotion": "happy"
+  },
+  {
+   "line": "e1s1.c1.r0",
+   "emotion": "hurt"
+  },
+  {
+   "line": "e1s1.c2.r0",
+   "emotion": "teasing"
+  },
+  {
+   "line": "e1s2.b0",
+   "cam": "wide",
+   "music": "festive"
+  },
+  {
+   "line": "e1s2.b1",
+   "emotion": "warm",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s2.b2",
+   "cam": "wide",
+   "sfx": "paper",
+   "music": "tension_low"
+  },
+  {
+   "line": "e1s2.b3",
+   "cam": "dolly_in",
+   "music": "sting_reveal"
+  },
+  {
+   "line": "e1s2.c0.r0",
+   "sfx": "camera_shutter"
+  },
+  {
+   "line": "e1s2.c1.r0",
+   "sfx": "heartbeat"
+  },
+  {
+   "line": "e1s3.b0",
+   "cam": "wide",
+   "music": "tension_low"
+  },
+  {
+   "line": "e1s3.b1",
+   "emotion": "suspicious",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s3.b2",
+   "emotion": "teasing",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s3.c0.r0",
+   "emotion": "pained",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s3.c0.r1",
+   "sfx": "door"
+  },
+  {
+   "line": "e1s3.c1.r0",
+   "emotion": "warm"
+  },
+  {
+   "line": "e1s3.c2.r0",
+   "emotion": "suspicious"
+  },
+  {
+   "line": "e1s4.b0",
+   "cam": "wide",
+   "music": "calm"
+  },
+  {
+   "line": "e1s4.b1",
+   "emotion": "teasing",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s4.b2",
+   "emotion": "suspicious",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s4.b3",
+   "emotion": "determined",
+   "cam": "dolly_in"
+  },
+  {
+   "line": "e1s4.c0.r0",
+   "emotion": "shocked",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s4.c0.r1",
+   "emotion": "determined"
+  },
+  {
+   "line": "e1s4.c1.r0",
+   "emotion": "suspicious"
+  },
+  {
+   "line": "e1s4.c2.r0",
+   "emotion": "pained",
+   "cam": "closeup"
+  },
+  {
+   "line": "e1s5.b0",
+   "cam": "wide",
+   "sfx": "crowd_cheer",
+   "music": "festive"
+  },
+  {
+   "line": "e1s5.b1",
+   "emotion": "happy",
+   "cam": "two_shot"
+  },
+  {
+   "line": "e1s5.b2",
+   "emotion": "happy",
+   "cam": "two_shot",
+   "sfx": "crowd_cheer"
+  },
+  {
+   "line": "e1s5.b3",
+   "cam": "dolly_in",
+   "music": "sting_reveal"
+  }
+ ]
+}

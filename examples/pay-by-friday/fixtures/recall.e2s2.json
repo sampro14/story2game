@@ -1,0 +1,48 @@
+{
+ "scene": "e2s2",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "You find Vikram in the garage, pretending to fix a car that isn't broken."
+  },
+  {
+   "s": "vikram",
+   "v": [
+    {
+     "if": {
+      "f": "confronted"
+     },
+     "t": "Nobody has ever been that straight with me. 'Who is R.' Just like that.",
+     "r": "m_confront"
+    },
+    {
+     "if": {
+      "f": "lied_vikram"
+     },
+     "t": "On Sunday you said you were just tired. You'd already read it, hadn't you?",
+     "r": "m_lie"
+    },
+    {
+     "if": {
+      "f": "silent"
+     },
+     "t": "You didn't say a word on Sunday. That was worse than shouting.",
+     "r": "m_silent"
+    }
+   ],
+   "t": "You've been avoiding me."
+  },
+  {
+   "s": "phone",
+   "t": "R: 48 hours. Bring the money to the old mill. Come alone."
+  },
+  {
+   "s": "vikram",
+   "t": "His name is Rohan. He was my father's partner. Papa signed off a land deal he knew was a fraud, and Rohan kept the papers."
+  },
+  {
+   "s": "vikram",
+   "t": "Tell me what to do, Ananya. I'm out of ideas."
+  }
+ ]
+}

@@ -1,0 +1,32 @@
+{
+ "scores": [
+  {
+   "scene": "e2s1",
+   "voice": 5,
+   "recall": 4,
+   "drama": 4,
+   "notes": "ok"
+  },
+  {
+   "scene": "e2s2",
+   "voice": 5,
+   "recall": 5,
+   "drama": 5,
+   "notes": "Strongest scene: three distinct callbacks."
+  },
+  {
+   "scene": "e2s3",
+   "voice": 4,
+   "recall": 4,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e2s4",
+   "voice": 4,
+   "recall": 5,
+   "drama": 4,
+   "notes": "Finale could use one more Kavya beat."
+  }
+ ]
+}

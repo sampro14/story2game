@@ -1,0 +1,143 @@
+{
+ "tags": [
+  {
+   "line": "e2s1.b0",
+   "cam": "wide",
+   "music": "festive"
+  },
+  {
+   "line": "e2s1.b1",
+   "emotion": "teasing",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s1.b2",
+   "emotion": "nervous",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s1.b3",
+   "emotion": "nervous",
+   "cam": "dolly_in",
+   "music": "tension_low"
+  },
+  {
+   "line": "e2s1.c0.r0",
+   "emotion": "shocked",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s1.c0.r1",
+   "emotion": "determined"
+  },
+  {
+   "line": "e2s1.c1.r0",
+   "emotion": "sad"
+  },
+  {
+   "line": "e2s1.c2.r0",
+   "emotion": "suspicious"
+  },
+  {
+   "line": "e2s2.b0",
+   "cam": "wide",
+   "music": "tension_low"
+  },
+  {
+   "line": "e2s2.b1",
+   "emotion": "hurt",
+   "cam": "dolly_in"
+  },
+  {
+   "line": "e2s2.b2",
+   "cam": "closeup",
+   "sfx": "phone_buzz",
+   "music": "sting_reveal"
+  },
+  {
+   "line": "e2s2.b3",
+   "emotion": "pained",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s2.b4",
+   "emotion": "nervous",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s2.c0.r0",
+   "emotion": "determined"
+  },
+  {
+   "line": "e2s2.c1.r0",
+   "emotion": "sad"
+  },
+  {
+   "line": "e2s2.c2.r0",
+   "emotion": "shocked"
+  },
+  {
+   "line": "e2s2.c2.r1",
+   "emotion": "determined"
+  },
+  {
+   "line": "e2s3.b0",
+   "cam": "wide",
+   "music": "tension_low"
+  },
+  {
+   "line": "e2s3.b1",
+   "emotion": "determined",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s3.b2",
+   "emotion": "pained",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s3.b3",
+   "emotion": "angry",
+   "cam": "dolly_in",
+   "music": "tension_high"
+  },
+  {
+   "line": "e2s3.c0.r0",
+   "emotion": "determined"
+  },
+  {
+   "line": "e2s3.c1.r0",
+   "emotion": "sad"
+  },
+  {
+   "line": "e2s3.c2.r0",
+   "emotion": "angry"
+  },
+  {
+   "line": "e2s4.b0",
+   "cam": "wide",
+   "music": "finale"
+  },
+  {
+   "line": "e2s4.b1",
+   "emotion": "nervous",
+   "cam": "two_shot"
+  },
+  {
+   "line": "e2s4.b2",
+   "emotion": "determined",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s4.b3",
+   "emotion": "teasing",
+   "cam": "closeup"
+  },
+  {
+   "line": "e2s4.b4",
+   "cam": "dolly_in",
+   "sfx": "door",
+   "music": "sting_reveal"
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+{
+ "scene": "e2s1",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "Two days to the wedding. Turmeric on every surface, and on most cousins."
+  },
+  {
+   "s": "kavya",
+   "v": [
+    {
+     "if": {
+      "f": "joked"
+     },
+     "t": "If you mention his jawline in your speech, I will disown you.",
+     "r": "m_joke"
+    },
+    {
+     "if": {
+      "f": "doubted_kavya"
+     },
+     "t": "You were right about one thing on Sunday. I don't know his family at all.",
+     "r": "m_doubt"
+    }
+   ],
+   "t": "Hold still, you have haldi on your eyebrow."
+  },
+  {
+   "s": "kavya",
+   "t": "Vikram's been strange since Sunday. He jumps every time his phone buzzes."
+  },
+  {
+   "s": "kavya",
+   "t": "You'd tell me if something was wrong. Right?"
+  }
+ ]
+}

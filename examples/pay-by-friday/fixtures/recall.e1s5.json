@@ -1,0 +1,37 @@
+{
+ "scene": "e1s5",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "The dhol stops. Kavya and Vikram step onto the stage, hands linked."
+  },
+  {
+   "s": "kavya",
+   "v": [
+    {
+     "if": {
+      "f": "doubted_kavya"
+     },
+     "t": "My sister asked me tonight if I even know him. Well. I know enough.",
+     "r": "m_doubt"
+    },
+    {
+     "if": {
+      "f": "supported_kavya"
+     },
+     "t": "My sister told me tonight I've never been this happy. She's right.",
+     "r": "m_support"
+    }
+   ],
+   "t": "Everyone, thank you for coming. We have news."
+  },
+  {
+   "s": "vikram",
+   "t": "We're not waiting for winter. The wedding is this Friday."
+  },
+  {
+   "s": "narr",
+   "t": "Friday. The same day as the deadline in the note."
+  }
+ ]
+}

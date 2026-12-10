@@ -1,0 +1,415 @@
+{
+ "scenes": [
+  {
+   "id": "e1s1",
+   "ep": 1,
+   "bg": "kavya_room",
+   "place": "Kavya's room · 9:40 pm",
+   "cast": [
+    "kavya"
+   ],
+   "ambience": "amb_party",
+   "beats": [
+    {
+     "s": "narr",
+     "t": "The Malhotra farmhouse is loud with dhol and relatives. Upstairs, your sister Kavya is still in her bangles, staring at the mirror."
+    },
+    {
+     "s": "kavya",
+     "t": "Ananya. Honest answer. Am I rushing into this?"
+    },
+    {
+     "s": "kavya",
+     "t": "Six months. Mummy took longer than that to choose curtains."
+    }
+   ],
+   "choices": [
+    {
+     "t": "You've never been this happy. Don't overthink it.",
+     "intent": "open",
+     "fx": {
+      "kavya": 10
+     },
+     "set": [
+      "supported_kavya"
+     ],
+     "mem": {
+      "id": "m_support",
+      "who": [
+       "kavya"
+      ],
+      "t": "You told Kavya she wasn't rushing: she had never been this happy."
+     },
+     "reply": [
+      {
+       "s": "kavya",
+       "t": "See? This is why you're my favourite sister."
+      }
+     ]
+    },
+    {
+     "t": "Honestly? I don't know him yet. Do you?",
+     "intent": "bold",
+     "fx": {
+      "kavya": -5
+     },
+     "set": [
+      "doubted_kavya"
+     ],
+     "mem": {
+      "id": "m_doubt",
+      "who": [
+       "kavya"
+      ],
+      "t": "You told Kavya you didn't know Vikram yet, and asked if she did."
+     },
+     "reply": [
+      {
+       "s": "kavya",
+       "t": "Wow. Okay. Save the speech for after the photos."
+      }
+     ]
+    },
+    {
+     "t": "You're marrying his jawline. Nobody blames you.",
+     "intent": "guarded",
+     "fx": {
+      "kavya": 5
+     },
+     "set": [
+      "joked"
+     ],
+     "mem": {
+      "id": "m_joke",
+      "who": [
+       "kavya"
+      ],
+      "t": "You joked about Vikram's jawline instead of answering."
+     },
+     "reply": [
+      {
+       "s": "kavya",
+       "t": "Shameless. Go, get out, they're calling us down."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e1s2",
+   "ep": 1,
+   "bg": "lawn",
+   "place": "Back lawn · 9:58 pm",
+   "cast": [
+    "vikram"
+   ],
+   "ambience": "amb_party",
+   "beats": [
+    {
+     "s": "narr",
+     "t": "Fairy lights, a buffet nobody has touched, and Vikram on the steps, phone-less and charming."
+    },
+    {
+     "s": "vikram",
+     "t": "Ananya! Rescue mission. My phone's in my jacket, on the chair by the bar. Would you?"
+    },
+    {
+     "s": "narr",
+     "t": "You find the jacket. As you lift the phone, a folded note slips out and lands face up."
+    },
+    {
+     "s": "narr",
+     "t": "\"Pay by Friday, or Kavya learns who your father really was. — R\""
+    }
+   ],
+   "choices": [
+    {
+     "t": "Photograph it. Put it back.",
+     "intent": "guarded",
+     "set": [
+      "photographed_note"
+     ],
+     "mem": {
+      "id": "m_photo",
+      "who": [
+       "arjun"
+      ],
+      "t": "Arjun saw you photograph a note from Vikram's jacket."
+     },
+     "reply": [
+      {
+       "s": "narr",
+       "t": "Your phone's shutter is louder than you thought. On the balcony above, someone turns to look."
+      }
+     ]
+    },
+    {
+     "t": "Keep the note.",
+     "intent": "bold",
+     "set": [
+      "has_note"
+     ],
+     "mem": {
+      "id": "m_took",
+      "who": [],
+      "t": "You pocketed the blackmail note."
+     },
+     "reply": [
+      {
+       "s": "narr",
+       "t": "The paper goes into your clutch. Your heart is louder than the dhol."
+      }
+     ]
+    },
+    {
+     "t": "Put it back. Not your business.",
+     "intent": "open",
+     "set": [
+      "ignored_note"
+     ],
+     "mem": {
+      "id": "m_ignored",
+      "who": [],
+      "t": "You put the note back and walked away."
+     },
+     "reply": [
+      {
+       "s": "narr",
+       "t": "You fold it along its creases and slide it back. Not your business. Not yet."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e1s3",
+   "ep": 1,
+   "bg": "corridor",
+   "place": "Corridor · 10:08 pm",
+   "cast": [
+    "vikram"
+   ],
+   "ambience": "amb_party_far",
+   "beats": [
+    {
+     "s": "narr",
+     "t": "The corridor upstairs is quiet. Vikram is waiting under the portraits of Malhotra grandparents."
+    },
+    {
+     "s": "vikram",
+     "t": "Found my phone? Thank you, Ananya."
+    },
+    {
+     "s": "vikram",
+     "t": "You look like you've seen a ghost. Too much jalebi?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Who is R, Vikram?",
+     "intent": "bold",
+     "fx": {
+      "vikram": -5
+     },
+     "set": [
+      "confronted"
+     ],
+     "mem": {
+      "id": "m_confront",
+      "who": [
+       "vikram",
+       "arjun"
+      ],
+      "t": "You confronted Vikram about R on his engagement night."
+     },
+     "reply": [
+      {
+       "s": "vikram",
+       "t": "Not tonight. Please."
+      },
+      {
+       "s": "narr",
+       "t": "Behind you, a door clicks. Arjun has heard every word."
+      }
+     ]
+    },
+    {
+     "t": "Just tired. Long day.",
+     "intent": "guarded",
+     "fx": {
+      "vikram": 5
+     },
+     "set": [
+      "lied_vikram"
+     ],
+     "mem": {
+      "id": "m_lie",
+      "who": [
+       "vikram"
+      ],
+      "t": "You told Vikram you were just tired, after reading the note."
+     },
+     "reply": [
+      {
+       "s": "vikram",
+       "t": "Get some sleep before the haldi. You'll need it."
+      }
+     ]
+    },
+    {
+     "t": "Say nothing. Hand him the phone.",
+     "intent": "open",
+     "set": [
+      "silent"
+     ],
+     "mem": {
+      "id": "m_silent",
+      "who": [
+       "vikram"
+      ],
+      "t": "You handed Vikram his phone and said nothing."
+     },
+     "reply": [
+      {
+       "s": "vikram",
+       "t": "...Right. Thanks."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e1s4",
+   "ep": 1,
+   "bg": "terrace",
+   "place": "Terrace · 10:20 pm",
+   "cast": [
+    "arjun"
+   ],
+   "ambience": "amb_night",
+   "beats": [
+    {
+     "s": "narr",
+     "t": "The terrace smells of marigolds and cigarette smoke. Arjun, Vikram's younger brother, leans on the railing."
+    },
+    {
+     "s": "arjun",
+     "t": "Escaping the aunties too?"
+    },
+    {
+     "s": "arjun",
+     "t": "My brother has been checking his phone like it owes him money. For weeks."
+    },
+    {
+     "s": "arjun",
+     "t": "So. Are you going to tell me what's going on, or do I have to guess?"
+    }
+   ],
+   "choices": [
+    {
+     "t": "Tell him what the note says.",
+     "intent": "open",
+     "fx": {
+      "arjun": 15
+     },
+     "set": [
+      "told_arjun"
+     ],
+     "mem": {
+      "id": "m_told_arjun",
+      "who": [
+       "arjun"
+      ],
+      "t": "You told Arjun about the blackmail note on the terrace."
+     },
+     "reply": [
+      {
+       "s": "arjun",
+       "t": "Pay by Friday... He never said a word to me."
+      },
+      {
+       "s": "arjun",
+       "t": "Don't tell Kavya. Not yet. Give me two days."
+      }
+     ]
+    },
+    {
+     "t": "Nothing's going on. Enjoy the party.",
+     "intent": "guarded",
+     "fx": {
+      "arjun": -5
+     },
+     "set": [
+      "deflected_arjun"
+     ],
+     "mem": {
+      "id": "m_deflect",
+      "who": [
+       "arjun"
+      ],
+      "t": "You told Arjun nothing was going on."
+     },
+     "reply": [
+      {
+       "s": "arjun",
+       "t": "Sure. And I'm the groom."
+      }
+     ]
+    },
+    {
+     "t": "What happened with your father?",
+     "intent": "bold",
+     "fx": {
+      "arjun": 5
+     },
+     "set": [
+      "asked_father"
+     ],
+     "mem": {
+      "id": "m_father_q",
+      "who": [
+       "arjun"
+      ],
+      "t": "You asked Arjun what happened with his father."
+     },
+     "reply": [
+      {
+       "s": "arjun",
+       "t": "Papa? He died owing half of Nashik an apology. Why are you asking?"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "e1s5",
+   "ep": 1,
+   "bg": "stage",
+   "place": "Stage · 10:45 pm",
+   "cast": [
+    "kavya",
+    "vikram"
+   ],
+   "ambience": "amb_party",
+   "beats": [
+    {
+     "s": "narr",
+     "t": "The dhol stops. Kavya and Vikram step onto the stage, hands linked."
+    },
+    {
+     "s": "kavya",
+     "t": "Everyone, thank you for coming. We have news."
+    },
+    {
+     "s": "vikram",
+     "t": "We're not waiting for winter. The wedding is this Friday."
+    },
+    {
+     "s": "narr",
+     "t": "Friday. The same day as the deadline in the note."
+    }
+   ]
+  }
+ ],
+ "endings": []
+}

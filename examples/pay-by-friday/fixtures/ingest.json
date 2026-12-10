@@ -1,0 +1,140 @@
+{
+ "title": "Pay by Friday",
+ "logline": "Your sister's fiancé is being blackmailed, and the deadline is her wedding day.",
+ "player": {
+  "id": "you",
+  "name": "Ananya",
+  "role": "bride's younger sister"
+ },
+ "characters": [
+  {
+   "id": "kavya",
+   "name": "Kavya",
+   "role": "bride, elder sister",
+   "voice": "warm, teasing, trusts easily; deflects worry with jokes",
+   "start_trust": 60
+  },
+  {
+   "id": "vikram",
+   "name": "Vikram",
+   "role": "groom",
+   "voice": "charming, guarded, short sentences when cornered",
+   "start_trust": 40
+  },
+  {
+   "id": "arjun",
+   "name": "Arjun",
+   "role": "groom's younger brother",
+   "voice": "dry humour, observant, protective of his brother",
+   "start_trust": 40
+  },
+  {
+   "id": "rohan",
+   "name": "Rohan",
+   "role": "the blackmailer, the late father's business partner",
+   "voice": "polite, patient, menacing in few words",
+   "start_trust": 20
+  }
+ ],
+ "secrets": [
+  {
+   "id": "blackmail",
+   "text": "Rohan is the R blackmailing Vikram.",
+   "keywords": [
+    "Rohan"
+   ],
+   "known_by": {
+    "vikram": 1,
+    "rohan": 1,
+    "arjun": 2,
+    "kavya": 2
+   },
+   "revealed_to_player": 2
+  },
+  {
+   "id": "father_fraud",
+   "text": "Vikram's late father signed off a fraudulent land deal that wiped out a village co-operative.",
+   "keywords": [
+    "land deal",
+    "fraud",
+    "co-operative"
+   ],
+   "known_by": {
+    "vikram": 1,
+    "rohan": 1,
+    "arjun": 2
+   },
+   "revealed_to_player": 2
+  }
+ ],
+ "locations": [
+  {
+   "id": "kavya_room",
+   "name": "Kavya's room",
+   "description": "bride's room in a farmhouse, mirror, bangles, warm lamps"
+  },
+  {
+   "id": "lawn",
+   "name": "Back lawn",
+   "description": "party lawn with fairy lights, bar, untouched buffet"
+  },
+  {
+   "id": "corridor",
+   "name": "Upstairs corridor",
+   "description": "farmhouse corridor at night, sconces, family portraits"
+  },
+  {
+   "id": "terrace",
+   "name": "Terrace",
+   "description": "rooftop terrace, marigold strings, city lights"
+  },
+  {
+   "id": "stage",
+   "name": "Stage",
+   "description": "engagement stage, flower backdrop, spotlights"
+  },
+  {
+   "id": "courtyard",
+   "name": "Haldi courtyard",
+   "description": "sunny courtyard covered in turmeric and marigolds"
+  },
+  {
+   "id": "garage",
+   "name": "Garage",
+   "description": "dim garage, vintage car, tool bench"
+  },
+  {
+   "id": "arjun_room",
+   "name": "Arjun's room",
+   "description": "messy bedroom at night, old letters across the bed"
+  },
+  {
+   "id": "mandap",
+   "name": "Mandap",
+   "description": "wedding mandap at dusk, marigold arches, sacred fire"
+  }
+ ],
+ "episodes": [
+  {
+   "n": 1,
+   "title": "The Ring Ceremony",
+   "events": [
+    "engagement party",
+    "blackmail note found",
+    "wedding moved to Friday"
+   ],
+   "cliffhanger": "The wedding is this Friday, the same day as the blackmail deadline."
+  },
+  {
+   "n": 2,
+   "title": "Pay by Friday",
+   "events": [
+    "haldi",
+    "Vikram names the blackmailer",
+    "Arjun learns the truth about their father",
+    "wedding day"
+   ],
+   "cliffhanger": "Rohan has arrived at the wedding."
+  }
+ ]
+}

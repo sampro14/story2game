@@ -1,0 +1,37 @@
+{
+ "scene": "e1s4",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "The terrace smells of marigolds and cigarette smoke. Arjun, Vikram's younger brother, leans on the railing."
+  },
+  {
+   "s": "arjun",
+   "v": [
+    {
+     "if": {
+      "f": "confronted"
+     },
+     "t": "'Who is R?' Bold opening line for an engagement party.",
+     "r": "m_confront"
+    },
+    {
+     "if": {
+      "f": "photographed_note"
+     },
+     "t": "Turn off the shutter sound before you go through people's jackets.",
+     "r": "m_photo"
+    }
+   ],
+   "t": "Escaping the aunties too?"
+  },
+  {
+   "s": "arjun",
+   "t": "My brother has been checking his phone like it owes him money. For weeks."
+  },
+  {
+   "s": "arjun",
+   "t": "So. Are you going to tell me what's going on, or do I have to guess?"
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "scene": "e1s3",
+ "beats": [
+  {
+   "s": "narr",
+   "t": "The corridor upstairs is quiet. Vikram is waiting under the portraits of Malhotra grandparents."
+  },
+  {
+   "s": "vikram",
+   "v": [
+    {
+     "if": {
+      "f": "has_note"
+     },
+     "t": "My jacket feels lighter, somehow. Did anything fall out?"
+    }
+   ],
+   "t": "Found my phone? Thank you, Ananya."
+  },
+  {
+   "s": "vikram",
+   "t": "You look like you've seen a ghost. Too much jalebi?"
+  }
+ ]
+}
