@@ -1,0 +1,10 @@
+{
+  "name": "story2game-runtime",
+  "private": true,
+  "type": "module",
+  "description": "Static web runtime for story2game scene JSON",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "test": "node --test tests/runtime/*.test.mjs"
+  }
+}

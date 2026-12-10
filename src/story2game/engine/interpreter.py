@@ -35,6 +35,12 @@ class ResolvedBeat:
     text: str
     recall: str | None
     beat: Beat
+    variant: int | None = None
+
+    @property
+    def line_suffix(self) -> str:
+        """``v<i>`` for a variant, ``d`` for the default line."""
+        return "d" if self.variant is None else f"v{self.variant}"
 
 
 def initial_state(game: Game) -> PlayState:
@@ -59,9 +65,9 @@ def evaluate(cond: Condition | None, st: PlayState) -> bool:
 
 def resolve(beat: Beat, st: PlayState) -> ResolvedBeat | None:
     """Pick the first matching variant, else the default; ``None`` means skip."""
-    for variant in beat.v or []:
+    for i, variant in enumerate(beat.v or []):
         if evaluate(variant.if_, st):
-            return ResolvedBeat(beat.s, variant.t, variant.r, beat)
+            return ResolvedBeat(beat.s, variant.t, variant.r, beat, i)
     if beat.t is not None:
         return ResolvedBeat(beat.s, beat.t, None, beat)
     return None
