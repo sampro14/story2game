@@ -1,0 +1,9 @@
+app:
+  env: production
+  log_format: json
+
+checkpointer:
+  backend: sqlite
+
+api:
+  cors_origins: []

@@ -1,0 +1,61 @@
+# Base configuration. Every value can be overridden by an overlay file
+# (S2G_CONFIG=config/<name>.yaml) or an environment variable
+# (S2G_<SECTION>__<KEY>, e.g. S2G_LLM__PROVIDER=replay).
+
+app:
+  name: story2game
+  env: development
+  log_level: INFO
+  log_format: console          # console | json
+
+llm:
+  provider: anthropic          # anthropic | replay
+  models:
+    strong: claude-opus-5-5    # design, recall and direction writing
+    fast: claude-haiku-5-5     # judge and cheap fixes
+  effort:
+    strong: high
+    fast: low
+  max_tokens: 32000
+  timeout_s: 600
+  max_output_retries: 2        # re-asks when a reply fails schema validation
+  fallbacks: true              # server-side refusal fallback
+  replay_dir: examples/pay-by-friday/fixtures
+
+pipeline:
+  max_attempts: 3              # per owner (design / recall) before human review
+  require_approval: false      # always stop for a human before packaging
+  min_scenes_per_episode: 2
+  max_scenes_per_episode: 5
+  choices_per_scene: 3
+  fx_limit: 15
+  judge: true                  # soft checks with an LLM judge
+
+validation:
+  ending_share_min: 0.10
+  ending_share_max: 0.60
+  max_states: 250000           # merged simulator states before giving up
+  sample_routes: 4
+
+assets:
+  image: placeholder           # placeholder | none
+  audio: placeholder           # placeholder | none
+  voice: none                  # none
+  cache_dir: .cache/assets
+
+storage:
+  backend: local               # local | memory
+  root: data
+
+checkpointer:
+  backend: memory              # memory | sqlite
+  sqlite_path: data/checkpoints.sqlite
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  cors_origins: ["*"]
+  max_upload_mb: 2
+  workers: 2
+  runtime_dir: runtime
+  examples_dir: examples

@@ -1,0 +1,88 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "story2game"
+version = "0.1.0"
+description = "Turn a microdrama script into a playable choice game where characters remember what you did."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Sameer" }]
+keywords = ["langgraph", "llm", "interactive-fiction", "game-generation", "fastapi"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Framework :: FastAPI",
+  "Typing :: Typed",
+]
+dependencies = [
+  "anthropic>=2.19",
+  "fastapi>=0.115",
+  "langgraph>=1.0",
+  "pydantic>=2.9",
+  "pydantic-settings>=2.6",
+  "python-multipart>=0.0.12",
+  "pyyaml>=6.0",
+  "structlog>=24.4",
+  "typer>=0.12",
+  "uvicorn[standard]>=0.32",
+]
+
+[project.optional-dependencies]
+sqlite = ["langgraph-checkpoint-sqlite>=2.0"]
+
+[project.scripts]
+story2game = "story2game.cli:app"
+
+[dependency-groups]
+dev = [
+  "httpx>=0.27",
+  "mypy>=1.13",
+  "pre-commit>=4.0",
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.8",
+  "types-pyyaml>=6.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/story2game"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PTH", "RET"]
+ignore = ["RUF012"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["B011"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+plugins = ["pydantic.mypy"]
+mypy_path = "src"
+packages = ["story2game"]
+
+[[tool.mypy.overrides]]
+module = ["langgraph.*"]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers"
+markers = ["integration: end-to-end tests that run the whole pipeline"]
+
+[tool.coverage.run]
+source = ["story2game"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true

@@ -1,0 +1,4 @@
+# Offline demo: replays recorded agent outputs instead of calling a model.
+# Costs nothing and needs no API key. Used by CI and `make demo`.
+llm:
+  provider: replay
