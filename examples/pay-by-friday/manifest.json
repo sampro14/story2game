@@ -1,0 +1,337 @@
+{
+ "style": "painted 2.5D illustration, warm Indian wedding palette, soft rim light, 9:16",
+ "backgrounds": [
+  {
+   "id": "kavya_room",
+   "prompt": "bride's room in a farmhouse at night, mirror, warm lamps, bangles",
+   "file": "assets/bg/kavya_room.svg"
+  },
+  {
+   "id": "lawn",
+   "prompt": "party lawn at night with fairy lights, bar and untouched buffet",
+   "file": "assets/bg/lawn.svg"
+  },
+  {
+   "id": "corridor",
+   "prompt": "farmhouse corridor at night, sconces, family portraits",
+   "file": "assets/bg/corridor.svg"
+  },
+  {
+   "id": "terrace",
+   "prompt": "rooftop terrace at night, marigold strings, city lights",
+   "file": "assets/bg/terrace.svg"
+  },
+  {
+   "id": "stage",
+   "prompt": "engagement stage at night with flower backdrop and spotlights, fairy lights",
+   "file": "assets/bg/stage.svg"
+  },
+  {
+   "id": "courtyard",
+   "prompt": "sunny haldi courtyard covered in turmeric and marigold garlands, day",
+   "file": "assets/bg/courtyard.svg"
+  },
+  {
+   "id": "garage",
+   "prompt": "dim garage, vintage car, tool bench, single bulb",
+   "file": "assets/bg/garage.svg"
+  },
+  {
+   "id": "arjun_room",
+   "prompt": "messy bedroom at night, window, old letters across the bed",
+   "file": "assets/bg/arjun_room.svg"
+  },
+  {
+   "id": "mandap",
+   "prompt": "wedding mandap at dusk, marigold arches, sacred fire",
+   "file": "assets/bg/mandap.svg"
+  }
+ ],
+ "portraits": [
+  {
+   "char": "kavya",
+   "emotion": "neutral",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_neutral.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "happy",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_happy.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "teasing",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_teasing.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "sad",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_sad.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "hurt",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_hurt.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "suspicious",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_suspicious.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "nervous",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_nervous.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "shocked",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_shocked.svg"
+  },
+  {
+   "char": "kavya",
+   "emotion": "determined",
+   "ref": "assets/char/kavya_ref.svg",
+   "file": "assets/char/kavya_determined.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "neutral",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_neutral.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "happy",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_happy.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "warm",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_warm.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "teasing",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_teasing.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "sad",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_sad.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "hurt",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_hurt.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "pained",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_pained.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "suspicious",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_suspicious.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "nervous",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_nervous.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "shocked",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_shocked.svg"
+  },
+  {
+   "char": "vikram",
+   "emotion": "determined",
+   "ref": "assets/char/vikram_ref.svg",
+   "file": "assets/char/vikram_determined.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "neutral",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_neutral.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "teasing",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_teasing.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "sad",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_sad.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "pained",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_pained.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "angry",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_angry.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "suspicious",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_suspicious.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "shocked",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_shocked.svg"
+  },
+  {
+   "char": "arjun",
+   "emotion": "determined",
+   "ref": "assets/char/arjun_ref.svg",
+   "file": "assets/char/arjun_determined.svg"
+  }
+ ],
+ "voice": [],
+ "audio": [
+  {
+   "id": "amb_party",
+   "kind": "ambience",
+   "prompt": "wedding crowd, distant dhol, clinking glasses",
+   "file": "assets/audio/amb_party.wav"
+  },
+  {
+   "id": "music_festive",
+   "kind": "music",
+   "prompt": "festive underscore",
+   "file": "assets/audio/music_festive.wav"
+  },
+  {
+   "id": "music_tension_low",
+   "kind": "music",
+   "prompt": "tension_low underscore",
+   "file": "assets/audio/music_tension_low.wav"
+  },
+  {
+   "id": "sfx_paper",
+   "kind": "sfx",
+   "prompt": "paper",
+   "file": "assets/audio/sfx_paper.wav"
+  },
+  {
+   "id": "music_sting_reveal",
+   "kind": "music",
+   "prompt": "sting_reveal underscore",
+   "file": "assets/audio/music_sting_reveal.wav"
+  },
+  {
+   "id": "sfx_camera_shutter",
+   "kind": "sfx",
+   "prompt": "camera shutter",
+   "file": "assets/audio/sfx_camera_shutter.wav"
+  },
+  {
+   "id": "sfx_heartbeat",
+   "kind": "sfx",
+   "prompt": "heartbeat",
+   "file": "assets/audio/sfx_heartbeat.wav"
+  },
+  {
+   "id": "amb_party_far",
+   "kind": "ambience",
+   "prompt": "muffled party through walls, quiet corridor",
+   "file": "assets/audio/amb_party_far.wav"
+  },
+  {
+   "id": "sfx_door",
+   "kind": "sfx",
+   "prompt": "door",
+   "file": "assets/audio/sfx_door.wav"
+  },
+  {
+   "id": "amb_night",
+   "kind": "ambience",
+   "prompt": "night city hum, crickets, faint music far away",
+   "file": "assets/audio/amb_night.wav"
+  },
+  {
+   "id": "music_calm",
+   "kind": "music",
+   "prompt": "calm underscore",
+   "file": "assets/audio/music_calm.wav"
+  },
+  {
+   "id": "sfx_crowd_cheer",
+   "kind": "sfx",
+   "prompt": "crowd cheer",
+   "file": "assets/audio/sfx_crowd_cheer.wav"
+  },
+  {
+   "id": "amb_haldi",
+   "kind": "ambience",
+   "prompt": "daytime courtyard, laughter, women singing",
+   "file": "assets/audio/amb_haldi.wav"
+  },
+  {
+   "id": "amb_garage",
+   "kind": "ambience",
+   "prompt": "empty garage, buzzing bulb, dripping tap",
+   "file": "assets/audio/amb_garage.wav"
+  },
+  {
+   "id": "sfx_phone_buzz",
+   "kind": "sfx",
+   "prompt": "phone buzz",
+   "file": "assets/audio/sfx_phone_buzz.wav"
+  },
+  {
+   "id": "music_tension_high",
+   "kind": "music",
+   "prompt": "tension_high underscore",
+   "file": "assets/audio/music_tension_high.wav"
+  },
+  {
+   "id": "amb_wedding",
+   "kind": "ambience",
+   "prompt": "large wedding, shehnai, crowd murmur, crackling fire",
+   "file": "assets/audio/amb_wedding.wav"
+  },
+  {
+   "id": "music_finale",
+   "kind": "music",
+   "prompt": "finale underscore",
+   "file": "assets/audio/music_finale.wav"
+  },
+  {
+   "id": "music_tender",
+   "kind": "music",
+   "prompt": "tender underscore",
+   "file": "assets/audio/music_tender.wav"
+  }
+ ]
+}

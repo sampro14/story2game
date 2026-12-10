@@ -1,0 +1,149 @@
+{
+ "ok": true,
+ "errors": [],
+ "warnings": [],
+ "simulation": {
+  "paths": 2187,
+  "merged_states": 2187,
+  "choice_scenes": 7,
+  "stuck_paths": 0,
+  "avg_recalls": 5.89,
+  "endings": [
+   {
+    "id": "truth",
+    "title": "Truth together",
+    "paths": 522,
+    "share": 0.2387
+   },
+   {
+    "id": "silent",
+    "title": "The silent bride",
+    "paths": 567,
+    "share": 0.2593
+   },
+   {
+    "id": "broken",
+    "title": "Broken vows",
+    "paths": 1098,
+    "share": 0.5021
+   }
+  ],
+  "sample_routes": [
+   {
+    "picks": [
+     "e1s1: You've never been this happy. Don't overthink it.",
+     "e1s2: Photograph it. Put it back.",
+     "e1s3: Who is R, Vikram?",
+     "e1s4: Tell him what the note says.",
+     "e2s1: Someone is blackmailing Vikram. I saw the note.",
+     "e2s2: Then tell Kavya everything. Today.",
+     "e2s3: We expose Rohan. Tomorrow, at the mill."
+    ],
+    "ending": "truth",
+    "recalls": 7
+   },
+   {
+    "picks": [
+     "e1s1: You've never been this happy. Don't overthink it.",
+     "e1s2: Photograph it. Put it back.",
+     "e1s3: Who is R, Vikram?",
+     "e1s4: Tell him what the note says.",
+     "e2s1: Someone is blackmailing Vikram. I saw the note.",
+     "e2s2: Then tell Kavya everything. Today.",
+     "e2s3: Postpone the wedding. Buy time."
+    ],
+    "ending": "broken",
+    "recalls": 6
+   },
+   {
+    "picks": [
+     "e1s1: You've never been this happy. Don't overthink it.",
+     "e1s2: Photograph it. Put it back.",
+     "e1s3: Who is R, Vikram?",
+     "e1s4: Tell him what the note says.",
+     "e2s1: Someone is blackmailing Vikram. I saw the note.",
+     "e2s2: Just pay him. Make it go away.",
+     "e2s3: Pay him and bury it. For Kavya's sake."
+    ],
+    "ending": "silent",
+    "recalls": 5
+   }
+  ]
+ },
+ "judge": [
+  {
+   "scene": "e1s1",
+   "voice": 5,
+   "recall": 3,
+   "drama": 4,
+   "notes": "ok"
+  },
+  {
+   "scene": "e1s2",
+   "voice": 4,
+   "recall": 3,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e1s3",
+   "voice": 5,
+   "recall": 3,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e1s4",
+   "voice": 5,
+   "recall": 5,
+   "drama": 4,
+   "notes": "Arjun's callback lands; keep it."
+  },
+  {
+   "scene": "e1s5",
+   "voice": 4,
+   "recall": 4,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e2s1",
+   "voice": 5,
+   "recall": 4,
+   "drama": 4,
+   "notes": "ok"
+  },
+  {
+   "scene": "e2s2",
+   "voice": 5,
+   "recall": 5,
+   "drama": 5,
+   "notes": "Strongest scene: three distinct callbacks."
+  },
+  {
+   "scene": "e2s3",
+   "voice": 4,
+   "recall": 4,
+   "drama": 5,
+   "notes": "ok"
+  },
+  {
+   "scene": "e2s4",
+   "voice": 4,
+   "recall": 5,
+   "drama": 4,
+   "notes": "Finale could use one more Kavya beat."
+  }
+ ],
+ "attempts": {
+  "design": 1,
+  "recall": 2
+ },
+ "review": null,
+ "llm": {
+  "provider": "replay",
+  "calls": 18,
+  "input_tokens": 0,
+  "output_tokens": 0
+ }
+}

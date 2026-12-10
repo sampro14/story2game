@@ -13,6 +13,16 @@ ROOT = Path(__file__).resolve().parents[1]
 EXAMPLE = ROOT / "examples" / "pay-by-friday"
 
 
+@pytest.fixture(autouse=True)
+def _isolated_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Tests never see the developer's S2G_* variables or .env file."""
+    import os
+
+    for key in [k for k in os.environ if k.startswith("S2G_")]:
+        monkeypatch.delenv(key)
+    monkeypatch.setitem(Settings.model_config, "env_file", None)
+
+
 @pytest.fixture(scope="session")
 def example_dir() -> Path:
     return EXAMPLE

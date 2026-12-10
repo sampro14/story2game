@@ -61,7 +61,8 @@ export class Renderer2D {
   }
 
   setCam(cam) {
-    this.stage.className = `stage cam-${cam || "wide"}`;
+    for (const c of [...this.stage.classList]) if (c.startsWith("cam-")) this.stage.classList.remove(c);
+    this.stage.classList.add(`cam-${cam || "wide"}`);
   }
 
   setScene(scene) {
@@ -158,12 +159,14 @@ export class Renderer2D {
         btn.addEventListener("click", (e) => {
           e.stopPropagation();
           wrap.remove();
+          this.stage.classList.remove("choosing");
           this.dialog.querySelector(".next").style.visibility = "";
           resolve(k);
         });
         wrap.append(btn);
       });
       this.stage.append(wrap);
+      this.stage.classList.add("choosing");
       wrap.querySelector("button")?.focus();
     });
   }

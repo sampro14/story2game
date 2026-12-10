@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>story2game studio</title>
+  <style>
+    :root { --bg: #120a0e; --panel: #1d1217; --edge: #3a2530; --ink: #f6ecdf; --dim: #b9a99a; --accent: #f4a340; --bad: #e05a5a; --good: #62c98a; }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font: 15px/1.5 "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+    main { max-width: 920px; margin: 0 auto; padding: 40px 20px 80px; }
+    h1 { font: 700 2rem Georgia, serif; margin: 0 0 4px; }
+    .sub { color: var(--dim); margin: 0 0 28px; }
+    section { background: var(--panel); border: 1px solid var(--edge); border-radius: 14px; padding: 20px; margin-bottom: 18px; }
+    h2 { font-size: 0.8rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+    button, .btn { font: 600 0.95rem inherit; font-family: inherit; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--edge); background: #2a1a21; color: var(--ink); cursor: pointer; text-decoration: none; display: inline-block; }
+    button.primary, .btn.primary { background: linear-gradient(90deg, #e0457b, var(--accent)); border: none; color: #fff; }
+    button:disabled { opacity: 0.5; cursor: default; }
+    input[type=file] { color: var(--dim); }
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .timeline { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+    .timeline span { font-size: 0.8rem; padding: 3px 10px; border-radius: 999px; background: #2a1a21; border: 1px solid var(--edge); }
+    .timeline span.retry { border-color: var(--accent); color: var(--accent); }
+    .status { font-weight: 700; }
+    .status.done { color: var(--good); } .status.failed, .status.rejected { color: var(--bad); } .status.awaiting_review { color: var(--accent); }
+    .issue { font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem; color: var(--bad); margin: 4px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+    td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--edge); }
+    .bar { height: 8px; border-radius: 4px; background: linear-gradient(90deg, #e0457b, var(--accent)); }
+    .muted { color: var(--dim); }
+    ul.builds { list-style: none; padding: 0; margin: 0; }
+    ul.builds li { padding: 6px 0; border-bottom: 1px solid var(--edge); display: flex; justify-content: space-between; gap: 10px; }
+    a { color: var(--accent); }
+  </style>
+</head>
+<body>
+<main>
+  <h1>story2game studio</h1>
+  <p class="sub">Upload one plain-text script per episode. The pipeline designs the game, checks every path, and hands you something playable.</p>
+
+  <section>
+    <h2>New build</h2>
+    <div class="row">
+      <input id="files" type="file" accept=".txt,text/plain" multiple>
+      <button id="submit" class="primary" disabled>Build game</button>
+      <a class="btn" href="index.html">Play the example</a>
+    </div>
+    <p class="muted" id="hint">Files are ordered by name: ep1.txt, ep2.txt, …</p>
+  </section>
+
+  <section id="current" hidden>
+    <h2>Build <span id="bid"></span></h2>
+    <div>Status: <span id="status" class="status"></span> <span class="muted" id="title"></span></div>
+    <div class="timeline" id="timeline"></div>
+    <div id="issues"></div>
+    <div class="row" id="review" hidden>
+      <button id="approve" class="primary">Approve anyway</button>
+      <button id="reject">Reject</button>
+    </div>
+    <div class="row" id="links"></div>
+    <div id="report"></div>
+  </section>
+
+  <section>
+    <h2>Recent builds</h2>
+    <ul class="builds" id="builds"><li class="muted">None yet.</li></ul>
+  </section>
+</main>
+<script type="module" src="studio.js"></script>
+</body>
+</html>
