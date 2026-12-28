@@ -5,6 +5,6 @@
   "description": "Static web runtime for story2game scene JSON",
   "engines": { "node": ">=20" },
   "scripts": {
-    "test": "node --test tests/runtime/*.test.mjs"
+    "test": "node --test tests/runtime/*.test.mjs tests/demo/*.test.mjs"
   }
 }

@@ -29,6 +29,13 @@ class Player {
     this.castSeen = new Set();
   }
 
+  // Lets a page that embeds the game (see demo/) follow along. Nothing here depends on a listener.
+  announce(kind, detail = {}) {
+    window.dispatchEvent(new CustomEvent("s2g", {
+      detail: { kind, sceneIndex: this.index, state: structuredClone(this.st), ...detail },
+    }));
+  }
+
   async start() {
     const saved = this.store.load();
     const ep = this.game.episodes[0];
@@ -57,8 +64,10 @@ class Player {
       this.store.clear();
       this.st = createState(this.game);
       this.index = 0;
+      this.announce("start");
       await this.episodeCard(ep);
     }
+    if (resume) this.announce("resume");
     await this.loop();
   }
 
@@ -93,6 +102,7 @@ class Player {
     const k = await this.view.showChoices(scene.choices);
     const choice = scene.choices[k];
     this.st = applyChoice(this.st, choice);
+    this.announce("choice", { choice, chosenIn: scene.id });
     this.view.showEffects(choice.fx);
     this.view.updateTrust(this.st.rel, this.castSeen);
     await this.playBeats(choice.reply ?? [], (j) => beatRef(scene.id, j, k));
@@ -104,6 +114,7 @@ class Player {
       if (!resolved) continue;
       if (resolved.r && noteRecall(this.st, resolved)) {
         this.view.showRecall(resolved.s, this.memories[resolved.r]);
+        this.announce("recall", { speaker: resolved.s, memory: resolved.r });
       }
       this.audio.beat(resolved, lineId(refOf(i), resolved));
       await this.view.showBeat(resolved);
