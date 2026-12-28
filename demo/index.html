@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>story2game: play a drama that remembers you</title>
-<meta name="description" content="Play a microdrama built by a LangGraph pipeline, and watch what each character remembers.">
+<meta name="description" content="Play a choice-driven microdrama and watch what each character remembers.">
 <meta property="og:title" content="story2game: play a drama that remembers you">
 <meta property="og:description" content="A microdrama script turned into a playable choice game, with a live view of every character's memory.">
 <meta property="og:image" content="https://sampro14.github.io/story2game/preview.png">
@@ -19,7 +19,7 @@
 <main>
   <section class="intro">
     <h1>Play a drama that remembers you</h1>
-    <p>AI agents turned two episode scripts into this game's data. As you play, the panel shows who saw what you did. A character can only bring up something they witnessed.</p>
+    <p>As you play, the panel shows who saw what you did. A character can only bring up something they witnessed.</p>
   </section>
   <section class="game" aria-label="Game">
     <div class="stick">
@@ -44,9 +44,9 @@
     </div>
   </section>
   <section class="how">
-    <h2>How it was built</h2>
-    <p>Agents read the scripts and write one <code>game.json</code>. They never write game code. A validator inside the LangGraph graph plays every path and sends each error back to the agent that caused it. For example, if Kavya recalls a lie she never saw, only that scene is rewritten.</p>
-    <p>This page makes no model calls. Every line was written at build time, so playing it is free. The artwork is placeholder SVG.</p>
+    <h2>What is behind it</h2>
+    <p>story2game is a LangGraph pipeline whose agents read episode scripts and write one <code>game.json</code>. They never write game code. A validator inside the LangGraph graph plays every path and sends each error back to the agent that caused it. For example, if Kavya recalls a lie she never saw, only that scene is rewritten.</p>
+    <p>This sample, <em>Pay by Friday</em>, is the project's hand-written reference game. It passes the same validator and runs on the same engine as generated games. The page makes no model calls, and the artwork is placeholder SVG.</p>
     <p><a href="https://github.com/sampro14/story2game#how-it-works">Read how the pipeline works</a></p>
   </section>
 </main>

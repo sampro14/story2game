@@ -13,7 +13,7 @@ plays any `game.json`. Agents never write game code, so every build is
 validated, cheap to regenerate and safe to ship. A code validator sits inside the
 graph and sends continuity errors back to the agent that caused them.
 
-**[▶ Play it in your browser](https://sampro14.github.io/story2game/)** and watch what each character remembers. No install, no API key.
+**[▶ Play the reference game in your browser](https://sampro14.github.io/story2game/)** and watch what each character remembers. No install, no API key.
 
 ![Gameplay: title card, a choice, and Arjun recalling an earlier choice](docs/images/gameplay.png)
 
