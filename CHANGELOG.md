@@ -4,6 +4,7 @@
 
 - Path-traced 3D stage for the reference game: nine HDR-lit locations and a cast with twelve expressions,
   moved in WebGL through depth maps; games without 3D art keep the 2D renderer
+- The 3D art also shows in browsers without WebGL 2, minus the depth effect
 - Playable GitHub Pages demo with a live view of each character's memory and the endings still reachable
 - Runtime announces each step as an `s2g` window event
 - Fixed: advancing with Enter also picked the first choice

@@ -31,7 +31,7 @@ python art/pack.py examples/pay-by-friday
 
 `runtime/render3d.js` loads `stage.json` if a game has one. The WebGL shader moves the camera through each
 location using its depth map, and characters are layered on top with their own parallax, blinks and breathing.
-Games without a `stage.json`, and browsers without WebGL 2, use the 2D renderer.
+Browsers without WebGL 2 get the same art without the depth effect. Games without a `stage.json` use the 2D renderer.
 
 This art is made for this one game. The pipeline does not generate it.
 

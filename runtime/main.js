@@ -23,7 +23,7 @@ class Player {
   constructor(root, game, manifest, baseUrl, stage = null) {
     this.game = game;
     try {
-      if (stage && Renderer3D.supported()) this.view = new Renderer3D(root, { game, manifest, baseUrl, stage });
+      if (stage) this.view = new Renderer3D(root, { game, manifest, baseUrl, stage });
     } catch (err) {
       console.warn("3D stage unavailable, using the 2D one:", err);
     }
