@@ -263,3 +263,41 @@ body { display: grid; place-items: center; }
 }
 .card button.secondary { background: transparent; border: 1px solid var(--panel-edge); color: var(--ink); }
 .error { color: var(--bad); }
+
+/* ---------- path-traced stage (render3d.js) ---------- */
+.stage3d { background: #0c0609; height: min(100vh, calc(100vw * 20 / 9)); height: min(100dvh, calc(100vw * 20 / 9)); }
+.stage3d .camera { transition: filter 300ms ease; transform: none; animation: none; }
+.world, .particles { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.particles { pointer-events: none; }
+.stage3d .cast { inset: 0; height: 100%; display: block; transform-origin: 50% 100%; will-change: transform; }
+.actor {
+  position: absolute;
+  bottom: 0;
+  translate: -50% 0;
+  aspect-ratio: 1 / 1.35;
+  filter: brightness(0.6) saturate(0.85);
+  transition: filter 500ms ease, scale 700ms cubic-bezier(0.2, 0.7, 0.2, 1), left 700ms cubic-bezier(0.2, 0.7, 0.2, 1), opacity 450ms ease;
+  scale: 0.97;
+  transform-origin: 50% 100%;
+}
+.actor.entering { opacity: 0; }
+.actor.speaking { filter: none; scale: 1; z-index: 2; }
+.listening .actor { filter: brightness(0.8); }
+.actor .faces { position: absolute; inset: 0; transform-origin: 50% 100%; animation: breathe var(--breath, 4s) ease-in-out infinite alternate; }
+@keyframes breathe { from { transform: none; } to { transform: scale(1.004, 1.009); } }
+.face { position: absolute; inset: 0; animation: fade 380ms ease; }
+.face img { position: absolute; left: 0; top: 0; width: 100%; display: block; }
+.face .lid { opacity: 0; }
+.blink .face .lid { opacity: 1; }
+.stage3d .cast[data-cam="closeup"] .actor:not(.speaking) { opacity: 0; }
+.stage3d .cast[data-cam="closeup"]:not(.listening) .actor.speaking { left: 50% !important; }
+.stage3d .cast.listening[data-cam="closeup"] .actor:not(.speaking) { opacity: 1; }
+.stage3d .vignette {
+  background:
+    radial-gradient(ellipse 85% 70% at 50% 42%, transparent 55%, rgba(8, 3, 6, 0.5)),
+    linear-gradient(rgba(8, 3, 6, 0.45), transparent 14%, transparent 62%, rgba(8, 3, 6, 0.8));
+}
+.stage3d .card { background: linear-gradient(rgba(10, 4, 8, 0.35), rgba(10, 4, 8, 0.55) 40%, rgba(10, 4, 8, 0.88)); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
+.stage3d .card p { color: var(--ink); }
+.stage3d .hud { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); color: var(--ink); }
+@media (prefers-reduced-motion: reduce) { .actor .faces { animation: none; } }

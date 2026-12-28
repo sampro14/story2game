@@ -46,7 +46,8 @@
   <section class="how">
     <h2>What is behind it</h2>
     <p>story2game is a LangGraph pipeline whose agents read episode scripts and write one <code>game.json</code>. They never write game code. A validator inside the LangGraph graph plays every path and sends each error back to the agent that caused it. For example, if Kavya recalls a lie she never saw, only that scene is rewritten.</p>
-    <p>This sample, <em>Pay by Friday</em>, is the project's hand-written reference game. It passes the same validator and runs on the same engine as generated games. The page makes no model calls, and the artwork is placeholder SVG.</p>
+    <p>This sample, <em>Pay by Friday</em>, is the project's hand-written reference game. It passes the same validator and runs on the same engine as generated games. The page makes no model calls.</p>
+    <p>The cast and all nine locations are 3D models, path-traced in Blender with HDR lighting. Each location also has a depth map, so the browser can move the camera through it in WebGL. <a href="https://github.com/sampro14/story2game/tree/main/art">See how the art is made</a></p>
     <p><a href="https://github.com/sampro14/story2game#how-it-works">Read how the pipeline works</a></p>
   </section>
 </main>

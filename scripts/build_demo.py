@@ -8,7 +8,15 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-RUNTIME = ("index.html", "main.js", "engine.js", "audio.js", "render2d.js", "styles.css")
+RUNTIME = (
+    "index.html",
+    "main.js",
+    "engine.js",
+    "audio.js",
+    "render2d.js",
+    "render3d.js",
+    "styles.css",
+)
 EXAMPLE = Path("examples/pay-by-friday")
 
 
@@ -20,9 +28,10 @@ def build(out: Path) -> None:
     for name in RUNTIME:  # the studio page needs the API, so it stays out
         shutil.copy(ROOT / "runtime" / name, out / "play" / name)
     (out / EXAMPLE).mkdir(parents=True)
-    for name in ("game.json", "manifest.json"):
+    for name in ("game.json", "manifest.json", "stage.json"):
         shutil.copy(ROOT / EXAMPLE / name, out / EXAMPLE / name)
-    shutil.copytree(ROOT / EXAMPLE / "assets", out / EXAMPLE / "assets")
+    for folder in ("assets", "stage"):
+        shutil.copytree(ROOT / EXAMPLE / folder, out / EXAMPLE / folder)
     shutil.copy(ROOT / "docs/images/gameplay.png", out / "preview.png")
 
 

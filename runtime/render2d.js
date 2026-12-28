@@ -1,8 +1,7 @@
-// v1 2.5D renderer: painted backgrounds, expression portraits, camera moves.
-// A v2 three.js renderer implements the same interface (setScene, showBeat,
-// showChoices, toast, card, updateTrust).
+// 2.5D renderer: painted backgrounds, expression portraits, camera moves.
+// render3d.js extends it for games that ship path-traced art.
 
-const el = (tag, cls, html) => {
+export const el = (tag, cls, html) => {
   const node = document.createElement(tag);
   if (cls) node.className = cls;
   if (html != null) node.innerHTML = html;
@@ -137,7 +136,9 @@ export class Renderer2D {
         resolve();
       };
       const onKey = (e) => {
-        if (e.key === " " || e.key === "Enter" || e.key === "ArrowRight") onTap(e);
+        if (![" ", "Enter", "ArrowRight"].includes(e.key) || e.target.closest?.("button")) return;
+        e.preventDefault(); // otherwise the same key press also picks the first choice
+        onTap(e);
       };
       this.stage.addEventListener("click", onTap);
       document.addEventListener("keydown", onKey);
