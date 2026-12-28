@@ -299,5 +299,6 @@ body { display: grid; place-items: center; }
 }
 .stage3d .card { background: linear-gradient(rgba(10, 4, 8, 0.35), rgba(10, 4, 8, 0.55) 40%, rgba(10, 4, 8, 0.88)); text-shadow: 0 2px 18px rgba(0, 0, 0, 0.7); }
 .stage3d .card p { color: var(--ink); }
+.stage3d .dialog { min-height: min(21%, 34vw); } /* tall phones: keep the faces clear */
 .stage3d .hud { text-shadow: 0 1px 8px rgba(0, 0, 0, 0.8); color: var(--ink); }
 @media (prefers-reduced-motion: reduce) { .actor .faces { animation: none; } }
