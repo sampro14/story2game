@@ -1,6 +1,7 @@
 // Path-traced stage: HDR-lit renders with depth maps, moved by a real camera in WebGL.
 // Same interface as Renderer2D. It is used when a game ships a stage.json next to
-// game.json (see art/README.md); anything it lacks falls back to the 2D renderer.
+// game.json (see art/README.md). Without WebGL 2 the same art is drawn on a plain
+// canvas: everything works except the depth effect and the flickering lights.
 
 import { Renderer2D, el } from "./render2d.js";
 
@@ -79,14 +80,6 @@ function program(gl) {
 }
 
 export class Renderer3D extends Renderer2D {
-  static supported() {
-    try {
-      return !!document.createElement("canvas").getContext("webgl2");
-    } catch {
-      return false;
-    }
-  }
-
   constructor(root, options) {
     super(root, options);
     this.art = options.stage;
@@ -97,7 +90,8 @@ export class Renderer3D extends Renderer2D {
     this.bg.replaceWith(this.canvas);
     this.camera.insertBefore(this.fx, this.cast); // behind the actors, never across a face
     this.gl = this.canvas.getContext("webgl2", { antialias: false, alpha: false });
-    this.u = program(this.gl);
+    if (this.gl) this.u = program(this.gl);
+    else this.flat = this.canvas.getContext("2d");
     this.images = new Map();
     this.textures = new Map();
     this.cur = this.next = null;
@@ -127,6 +121,7 @@ export class Renderer3D extends Renderer2D {
   async texture(file) {
     if (this.textures.has(file)) return this.textures.get(file);
     const img = await this.image(file);
+    if (this.flat) return img;
     const gl = this.gl;
     const tex = gl.createTexture();
     gl.activeTexture(gl.TEXTURE4);
@@ -142,7 +137,7 @@ export class Renderer3D extends Renderer2D {
     const w = this.art.worlds[id];
     if (!w || this.worldId === id) return;
     this.worldId = id;
-    const [img, dep] = await Promise.all([this.texture(w.file), this.texture(w.depth)]);
+    const [img, dep] = await Promise.all([this.texture(w.file), this.flat ? null : this.texture(w.depth)]);
     if (this.worldId !== id) return;
     const world = { ...w, img, dep };
     if (!this.cur) this.cur = world;
@@ -248,7 +243,7 @@ export class Renderer3D extends Renderer2D {
     const h = Math.round(r.height * dpr);
     if (!w || (this.canvas.width === w && this.canvas.height === h)) return;
     for (const c of [this.canvas, this.fx]) Object.assign(c, { width: w, height: h });
-    this.gl.viewport(0, 0, w, h);
+    this.gl?.viewport(0, 0, w, h);
     const a = w / h / (9 / 16);
     this.fit = a > 1 ? [1, 1 / a] : [a, 1];
     this.dpr = dpr;
@@ -287,6 +282,11 @@ export class Renderer3D extends Renderer2D {
       }
     }
     const b = this.next ?? this.cur;
+    if (this.flat) {
+      this.drawFlat(this.cur.img, 1);
+      if (this.next) this.drawFlat(b.img, this.mix);
+      return;
+    }
     [this.cur.img, this.cur.dep, b.img, b.dep].forEach((tex, i) => {
       gl.activeTexture(gl.TEXTURE0 + i);
       gl.bindTexture(gl.TEXTURE_2D, tex);
@@ -300,6 +300,15 @@ export class Renderer3D extends Renderer2D {
     gl.uniform1f(u.flicker, this.still ? 0 : (b.flicker ?? 0.25));
     gl.uniform1f(u.grain, 0.022);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+  }
+
+  drawFlat(img, alpha) {
+    const { width: w, height: h } = this.canvas;
+    const n = this.now;
+    const s = Math.max(w / img.naturalWidth, h / img.naturalHeight) * (1.05 + n.zoom * 0.8);
+    const [iw, ih] = [img.naturalWidth * s, img.naturalHeight * s];
+    this.flat.globalAlpha = alpha;
+    this.flat.drawImage(img, (w - iw) / 2 + n.px * w * 0.02, (h - ih) / 2 + n.py * h * 0.01, iw, ih);
   }
 
   drawSprites(dt, t) {
