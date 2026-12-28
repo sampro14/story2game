@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>story2game: play a drama that remembers you</title>
+<meta name="description" content="Play a choice-driven microdrama and watch what each character remembers.">
+<meta property="og:title" content="story2game: play a drama that remembers you">
+<meta property="og:description" content="A microdrama script turned into a playable choice game, with a live view of every character's memory.">
+<meta property="og:image" content="https://sampro14.github.io/story2game/preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231b0f14'/><path d='M11 8l13 8-13 8z' fill='%23f4a340'/></svg>">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="https://github.com/sampro14/story2game">story2game</a>
+  <nav><a href="play/">Full screen</a><a href="https://github.com/sampro14/story2game">Code</a></nav>
+</header>
+<main>
+  <section class="intro">
+    <h1>Play a drama that remembers you</h1>
+    <p>As you play, the panel shows who saw what you did. A character can only bring up something they witnessed.</p>
+  </section>
+  <section class="game" aria-label="Game">
+    <div class="stick">
+    <iframe id="game" src="play/" title="Pay by Friday, an interactive microdrama" allow="autoplay"></iframe>
+    <button id="restart" type="button">Start over</button>
+    </div>
+  </section>
+  <section class="panel" aria-label="Live game state">
+    <div class="block">
+      <h2>Who knows what</h2>
+      <div id="cast"></div>
+    </div>
+    <div class="block">
+      <h2>How it could still end</h2>
+      <p id="paths" class="dim"></p>
+      <div id="odds"></div>
+      <p class="note">Share of remaining choice paths, not a prediction of what you will pick.</p>
+    </div>
+    <div class="block">
+      <h2>What just happened</h2>
+      <ol id="log" aria-live="polite"><li class="dim">Press Play to begin.</li></ol>
+    </div>
+  </section>
+  <section class="how">
+    <h2>What is behind it</h2>
+    <p>story2game is a LangGraph pipeline whose agents read episode scripts and write one <code>game.json</code>. They never write game code. A validator inside the LangGraph graph plays every path and sends each error back to the agent that caused it. For example, if Kavya recalls a lie she never saw, only that scene is rewritten.</p>
+    <p>This sample, <em>Pay by Friday</em>, is the project's hand-written reference game. It passes the same validator and runs on the same engine as generated games. The page makes no model calls, and the artwork is placeholder SVG.</p>
+    <p><a href="https://github.com/sampro14/story2game#how-it-works">Read how the pipeline works</a></p>
+  </section>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

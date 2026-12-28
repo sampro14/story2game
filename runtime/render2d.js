@@ -167,7 +167,7 @@ export class Renderer2D {
       });
       this.stage.append(wrap);
       this.stage.classList.add("choosing");
-      wrap.querySelector("button")?.focus();
+      wrap.querySelector("button")?.focus({ preventScroll: true });
     });
   }
 

@@ -1,5 +1,5 @@
 .DEFAULT_GOAL := help
-.PHONY: help install lint format typecheck test test-py test-js cov check demo example fixtures serve docker-build docker-up docker-demo clean
+.PHONY: help install lint format typecheck test test-py test-js cov check demo example fixtures demo-site serve docker-build docker-up docker-demo clean
 
 help: ## Show targets
 	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-14s\033[0m %s\n", $$1, $$2}'
@@ -43,6 +43,10 @@ example: ## Regenerate the example's manifest, report and placeholder assets
 fixtures: ## Regenerate replay fixtures and golden routes from the example game
 	uv run python scripts/make_fixtures.py
 	uv run python scripts/gen_golden_routes.py
+
+demo-site: ## Build the static GitHub Pages demo and serve it on :8080
+	python3 scripts/build_demo.py _site
+	python3 -m http.server 8080 -d _site
 
 serve: ## Run API + runtime with live reload (offline config)
 	uv run story2game serve -c config/offline.yaml --reload

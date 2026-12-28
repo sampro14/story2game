@@ -37,7 +37,8 @@ export class AudioDirector {
     const from = audio.volume;
     const start = performance.now();
     const step = (now) => {
-      const k = Math.min(1, (now - start) / ms);
+      // A frame timestamp can be slightly older than `start`, so clamp both ends.
+      const k = Math.max(0, Math.min(1, (now - start) / ms));
       audio.volume = this.muted ? 0 : from + (to - from) * k;
       if (k < 1) requestAnimationFrame(step);
       else then?.();

@@ -3,6 +3,7 @@
 [![CI](https://github.com/sampro14/story2game/actions/workflows/ci.yml/badge.svg)](https://github.com/sampro14/story2game/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
+[![Live demo](https://img.shields.io/badge/demo-play_in_browser-f4a340)](https://sampro14.github.io/story2game/)
 
 **Turn a microdrama script into a playable choice game where the characters remember what you did.**
 
@@ -11,6 +12,8 @@ A LangGraph pipeline of specialised agents reads the episode scripts and writes
 plays any `game.json`. Agents never write game code, so every build is
 validated, cheap to regenerate and safe to ship. A code validator sits inside the
 graph and sends continuity errors back to the agent that caused them.
+
+**[▶ Play the reference game in your browser](https://sampro14.github.io/story2game/)** and watch what each character remembers. No install, no API key.
 
 ![Gameplay: title card, a choice, and Arjun recalling an earlier choice](docs/images/gameplay.png)
 
@@ -195,6 +198,7 @@ src/story2game/
   api/            FastAPI app factory, build service, routes
   cli.py          validate · build · schema · serve
 runtime/          static web runtime (engine, 2D renderer, audio director) + studio page
+demo/             GitHub Pages demo: the runtime beside a live view of its memory
 examples/         Pay by Friday: scripts, bible, game.json, replay fixtures, assets
 tests/            unit, integration (graph + API), runtime parity (node --test)
 ```
