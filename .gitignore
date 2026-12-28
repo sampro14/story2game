@@ -232,3 +232,4 @@ dist/
 .DS_Store
 node_modules/
 _site/
+art/.cache/

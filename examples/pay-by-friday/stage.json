@@ -1,0 +1,452 @@
+{
+ "opening": "stage",
+ "worlds": {
+  "arjun_room": {
+   "file": "stage/bg/arjun_room.webp",
+   "depth": "stage/bg/arjun_room_depth.webp",
+   "light": "night",
+   "particles": [
+    "dust"
+   ],
+   "flicker": 0.3
+  },
+  "corridor": {
+   "file": "stage/bg/corridor.webp",
+   "depth": "stage/bg/corridor_depth.webp",
+   "light": "warm",
+   "particles": [
+    "dust"
+   ],
+   "flicker": 0.06
+  },
+  "courtyard": {
+   "file": "stage/bg/courtyard.webp",
+   "depth": "stage/bg/courtyard_depth.webp",
+   "light": "day",
+   "particles": [
+    "petals"
+   ],
+   "flicker": 0
+  },
+  "garage": {
+   "file": "stage/bg/garage.webp",
+   "depth": "stage/bg/garage_depth.webp",
+   "light": "warm",
+   "particles": [
+    "dust"
+   ],
+   "flicker": 0.35
+  },
+  "kavya_room": {
+   "file": "stage/bg/kavya_room.webp",
+   "depth": "stage/bg/kavya_room_depth.webp",
+   "light": "warm",
+   "particles": [
+    "dust"
+   ],
+   "flicker": 0.3
+  },
+  "lawn": {
+   "file": "stage/bg/lawn.webp",
+   "depth": "stage/bg/lawn_depth.webp",
+   "light": "warm",
+   "particles": [
+    "fireflies"
+   ],
+   "flicker": 0.35
+  },
+  "mandap": {
+   "file": "stage/bg/mandap.webp",
+   "depth": "stage/bg/mandap_depth.webp",
+   "light": "warm",
+   "particles": [
+    "embers",
+    "petals"
+   ],
+   "flicker": 0.6
+  },
+  "stage": {
+   "file": "stage/bg/stage.webp",
+   "depth": "stage/bg/stage_depth.webp",
+   "light": "warm",
+   "particles": [
+    "petals"
+   ],
+   "flicker": 0.3
+  },
+  "terrace": {
+   "file": "stage/bg/terrace.webp",
+   "depth": "stage/bg/terrace_depth.webp",
+   "light": "night",
+   "particles": [
+    "fireflies"
+   ],
+   "flicker": 0.3
+  }
+ },
+ "cast": {
+  "arjun:angry:night": {
+   "file": "stage/cast/arjun_angry_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_angry_night_blink.webp",
+    "at": [
+     0.35,
+     0.3345,
+     0.3348
+    ]
+   }
+  },
+  "arjun:determined:night": {
+   "file": "stage/cast/arjun_determined_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_determined_night_blink.webp",
+    "at": [
+     0.3318,
+     0.3255,
+     0.3348
+    ]
+   }
+  },
+  "arjun:neutral:night": {
+   "file": "stage/cast/arjun_neutral_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_neutral_night_blink.webp",
+    "at": [
+     0.3333,
+     0.3086,
+     0.3318
+    ]
+   }
+  },
+  "arjun:neutral:warm": {
+   "file": "stage/cast/arjun_neutral_warm.webp",
+   "blink": {
+    "file": "stage/cast/arjun_neutral_warm_blink.webp",
+    "at": [
+     0.3333,
+     0.3086,
+     0.3318
+    ]
+   }
+  },
+  "arjun:pained:night": {
+   "file": "stage/cast/arjun_pained_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_pained_night_blink.webp",
+    "at": [
+     0.3136,
+     0.3356,
+     0.3364
+    ]
+   }
+  },
+  "arjun:sad:night": {
+   "file": "stage/cast/arjun_sad_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_sad_night_blink.webp",
+    "at": [
+     0.3364,
+     0.3446,
+     0.3364
+    ]
+   }
+  },
+  "arjun:shocked:night": {
+   "file": "stage/cast/arjun_shocked_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_shocked_night_blink.webp",
+    "at": [
+     0.3333,
+     0.2974,
+     0.3318
+    ]
+   }
+  },
+  "arjun:suspicious:night": {
+   "file": "stage/cast/arjun_suspicious_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_suspicious_night_blink.webp",
+    "at": [
+     0.3985,
+     0.3187,
+     0.3333
+    ]
+   }
+  },
+  "arjun:teasing:night": {
+   "file": "stage/cast/arjun_teasing_night.webp",
+   "blink": {
+    "file": "stage/cast/arjun_teasing_night_blink.webp",
+    "at": [
+     0.3439,
+     0.3143,
+     0.3348
+    ]
+   }
+  },
+  "arjun:teasing:warm": {
+   "file": "stage/cast/arjun_teasing_warm.webp",
+   "blink": {
+    "file": "stage/cast/arjun_teasing_warm_blink.webp",
+    "at": [
+     0.3439,
+     0.3143,
+     0.3348
+    ]
+   }
+  },
+  "kavya:determined:day": {
+   "file": "stage/cast/kavya_determined_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_determined_day_blink.webp",
+    "at": [
+     0.3364,
+     0.3255,
+     0.3258
+    ]
+   }
+  },
+  "kavya:happy:warm": {
+   "file": "stage/cast/kavya_happy_warm.webp",
+   "blink": {
+    "file": "stage/cast/kavya_happy_warm_blink.webp",
+    "at": [
+     0.3106,
+     0.2997,
+     0.3242
+    ]
+   }
+  },
+  "kavya:hurt:warm": {
+   "file": "stage/cast/kavya_hurt_warm.webp",
+   "blink": {
+    "file": "stage/cast/kavya_hurt_warm_blink.webp",
+    "at": [
+     0.3561,
+     0.3221,
+     0.3242
+    ]
+   }
+  },
+  "kavya:nervous:day": {
+   "file": "stage/cast/kavya_nervous_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_nervous_day_blink.webp",
+    "at": [
+     0.2848,
+     0.3232,
+     0.3227
+    ]
+   }
+  },
+  "kavya:nervous:warm": {
+   "file": "stage/cast/kavya_nervous_warm.webp",
+   "blink": {
+    "file": "stage/cast/kavya_nervous_warm_blink.webp",
+    "at": [
+     0.2848,
+     0.3232,
+     0.3227
+    ]
+   }
+  },
+  "kavya:neutral:day": {
+   "file": "stage/cast/kavya_neutral_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_neutral_day_blink.webp",
+    "at": [
+     0.3379,
+     0.3098,
+     0.3227
+    ]
+   }
+  },
+  "kavya:neutral:warm": {
+   "file": "stage/cast/kavya_neutral_warm.webp",
+   "blink": {
+    "file": "stage/cast/kavya_neutral_warm_blink.webp",
+    "at": [
+     0.3379,
+     0.3098,
+     0.3227
+    ]
+   }
+  },
+  "kavya:sad:day": {
+   "file": "stage/cast/kavya_sad_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_sad_day_blink.webp",
+    "at": [
+     0.3409,
+     0.3446,
+     0.3273
+    ]
+   }
+  },
+  "kavya:shocked:day": {
+   "file": "stage/cast/kavya_shocked_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_shocked_day_blink.webp",
+    "at": [
+     0.3379,
+     0.2997,
+     0.3227
+    ]
+   }
+  },
+  "kavya:suspicious:day": {
+   "file": "stage/cast/kavya_suspicious_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_suspicious_day_blink.webp",
+    "at": [
+     0.4015,
+     0.3199,
+     0.3227
+    ]
+   }
+  },
+  "kavya:teasing:day": {
+   "file": "stage/cast/kavya_teasing_day.webp",
+   "blink": {
+    "file": "stage/cast/kavya_teasing_day_blink.webp",
+    "at": [
+     0.35,
+     0.3154,
+     0.3258
+    ]
+   }
+  },
+  "kavya:teasing:warm": {
+   "file": "stage/cast/kavya_teasing_warm.webp",
+   "blink": {
+    "file": "stage/cast/kavya_teasing_warm_blink.webp",
+    "at": [
+     0.35,
+     0.3154,
+     0.3258
+    ]
+   }
+  },
+  "vikram:determined:warm": {
+   "file": "stage/cast/vikram_determined_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_determined_warm_blink.webp",
+    "at": [
+     0.3409,
+     0.3277,
+     0.3167
+    ]
+   }
+  },
+  "vikram:happy:warm": {
+   "file": "stage/cast/vikram_happy_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_happy_warm_blink.webp",
+    "at": [
+     0.3152,
+     0.2997,
+     0.3152
+    ]
+   }
+  },
+  "vikram:hurt:warm": {
+   "file": "stage/cast/vikram_hurt_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_hurt_warm_blink.webp",
+    "at": [
+     0.3621,
+     0.3232,
+     0.3167
+    ]
+   }
+  },
+  "vikram:nervous:warm": {
+   "file": "stage/cast/vikram_nervous_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_nervous_warm_blink.webp",
+    "at": [
+     0.2848,
+     0.3255,
+     0.3182
+    ]
+   }
+  },
+  "vikram:neutral:warm": {
+   "file": "stage/cast/vikram_neutral_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_neutral_warm_blink.webp",
+    "at": [
+     0.3409,
+     0.3109,
+     0.3167
+    ]
+   }
+  },
+  "vikram:pained:warm": {
+   "file": "stage/cast/vikram_pained_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_pained_warm_blink.webp",
+    "at": [
+     0.3227,
+     0.3378,
+     0.3182
+    ]
+   }
+  },
+  "vikram:sad:warm": {
+   "file": "stage/cast/vikram_sad_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_sad_warm_blink.webp",
+    "at": [
+     0.3455,
+     0.3468,
+     0.3197
+    ]
+   }
+  },
+  "vikram:shocked:warm": {
+   "file": "stage/cast/vikram_shocked_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_shocked_warm_blink.webp",
+    "at": [
+     0.3424,
+     0.2997,
+     0.3136
+    ]
+   }
+  },
+  "vikram:suspicious:warm": {
+   "file": "stage/cast/vikram_suspicious_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_suspicious_warm_blink.webp",
+    "at": [
+     0.4076,
+     0.321,
+     0.3167
+    ]
+   }
+  },
+  "vikram:teasing:warm": {
+   "file": "stage/cast/vikram_teasing_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_teasing_warm_blink.webp",
+    "at": [
+     0.3515,
+     0.3176,
+     0.3182
+    ]
+   }
+  },
+  "vikram:warm:warm": {
+   "file": "stage/cast/vikram_warm_warm.webp",
+   "blink": {
+    "file": "stage/cast/vikram_warm_warm_blink.webp",
+    "at": [
+     0.3076,
+     0.3143,
+     0.3167
+    ]
+   }
+  }
+ }
+}

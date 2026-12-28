@@ -6,6 +6,7 @@ import {
   SaveStore, applyChoice, beatRef, createState, lineId, memoryIndex, noteRecall, pickEnding, resolve,
 } from "./engine.js";
 import { Renderer2D } from "./render2d.js";
+import { Renderer3D } from "./render3d.js";
 
 const DEFAULT_GAME = "../examples/pay-by-friday/game.json";
 
@@ -19,9 +20,14 @@ async function loadJson(url, optional = false) {
 }
 
 class Player {
-  constructor(root, game, manifest, baseUrl) {
+  constructor(root, game, manifest, baseUrl, stage = null) {
     this.game = game;
-    this.view = new Renderer2D(root, { game, manifest, baseUrl });
+    try {
+      if (stage && Renderer3D.supported()) this.view = new Renderer3D(root, { game, manifest, baseUrl, stage });
+    } catch (err) {
+      console.warn("3D stage unavailable, using the 2D one:", err);
+    }
+    this.view ??= new Renderer2D(root, { game, manifest, baseUrl });
     this.audio = new AudioDirector(manifest, baseUrl);
     this.view.onMute(() => this.audio.toggleMute());
     this.memories = memoryIndex(game);
@@ -163,8 +169,9 @@ async function main() {
   try {
     const game = await loadJson(gameUrl);
     const manifest = await loadJson(new URL("manifest.json", gameUrl), true);
+    const stage = await loadJson(new URL("stage.json", gameUrl), true);
     document.title = `${game.title} · story2game`;
-    await new Player(root, game, manifest, gameUrl).start();
+    await new Player(root, game, manifest, gameUrl, stage).start();
   } catch (err) {
     root.innerHTML = `<div class="card"><h1>Could not start</h1><p class="error"></p></div>`;
     root.querySelector(".error").textContent = String(err.message ?? err);
