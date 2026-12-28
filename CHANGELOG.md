@@ -4,6 +4,7 @@
 
 - Playable GitHub Pages demo with a live view of each character's memory and the endings still reachable
 - Runtime announces each step as an `s2g` window event
+- Fixed: focusing a choice could scroll the scene sideways
 - Fixed: a sound fade could throw and leave a scene without ambience or music
 
 ## 0.1.0 (2026-12-10)

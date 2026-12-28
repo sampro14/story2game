@@ -7,14 +7,14 @@ header, main { max-width:1080px; margin:0 auto; padding:0 24px; }
 header { display:flex; justify-content:space-between; align-items:center; padding-block:18px; }
 .brand { color:var(--ink); font-weight:600; text-decoration:none; }
 nav { display:flex; gap:20px; }
-main { display:grid; grid-template-columns:min(400px,calc((100vh - 150px)*9/16)) minmax(0,1fr); gap:12px 56px; padding-bottom:64px; grid-template-areas:"game intro" "game panel" "how how"; grid-template-rows:auto 1fr auto; }
-.intro { grid-area:intro; } .game { grid-area:game; position:sticky; top:16px; align-self:start; } .panel { grid-area:panel; }
+main { display:grid; grid-template-columns:min(400px,calc((100vh - 150px)*9/16)) minmax(0,1fr); gap:12px 56px; padding-bottom:64px; grid-template-areas:"game intro" "game panel" "how how"; grid-template-rows:auto auto auto; }
+.intro { grid-area:intro; } .game { grid-area:game; } .stick { position:sticky; top:16px; } .panel { grid-area:panel; }
 .how { grid-area:how; border-top:1px solid var(--line); margin-top:36px; padding-top:20px; max-width:none; }
 .how p { max-width:68ch; }
 h1 { font:600 clamp(1.8rem,3.4vw,2.5rem)/1.15 var(--serif); margin:8px 0 12px; text-wrap:balance; }
 h2 { font-size:1rem; font-weight:600; margin:0 0 10px; }
 .intro p { margin:0; color:var(--dim); max-width:56ch; }
-iframe { width:100%; aspect-ratio:9/16; border:1px solid var(--line); border-radius:18px; background:#1b0f14; display:block; }
+iframe { width:100%; height:auto; aspect-ratio:9/16; border:1px solid var(--line); border-radius:18px; background:#1b0f14; display:block; }
 button { margin-top:12px; background:none; color:var(--ink); border:1px solid var(--line); border-radius:8px; font:inherit; padding:8px 14px; cursor:pointer; }
 button:hover { border-color:var(--accent); }
 .block { padding:18px 0; border-top:1px solid var(--line); }
@@ -33,5 +33,5 @@ button:hover { border-color:var(--accent); }
 #log { margin:0; padding:0; list-style:none; min-height:4.6em; }
 #log li { padding:2px 0; } #log li + li { color:var(--dim); }
 code { font-size:.92em; }
-@media (max-width:820px) { header, main { padding-inline:16px; } main { grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "game" "panel" "how"; grid-template-rows:none; } .game { position:static; max-width:440px; width:100%; margin:12px auto 0; } }
+@media (max-width:820px) { header, main { padding-inline:16px; } main { grid-template-columns:minmax(0,1fr); grid-template-areas:"intro" "game" "panel" "how"; grid-template-rows:none; } .stick { position:static; } .game { max-width:440px; width:100%; margin:12px auto 0; } }
 @media (prefers-reduced-motion:reduce) { .track i { transition:none; } }
